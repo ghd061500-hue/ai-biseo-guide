@@ -56,11 +56,11 @@ def head(title, desc, path):
 """
 
 
-def topbar(series, progress=True, meta_left="프롬프트 <b>15선</b> · 치트키 <b>3가지</b>", meta_right="복붙용"):
+def topbar(series, progress=True, meta_left="프롬프트 <b>15선</b> · 치트키 <b>3가지</b>", meta_right="복붙용", progress_label="세팅 체크리스트", progress_total=24):
     if progress:
         meta = (
             '<div class="progressmeta">'
-            '<span>세팅 체크리스트 <b data-progress-count>0 / 24</b></span>'
+            f'<span>{progress_label} <b data-progress-count>0 / {progress_total}</b></span>'
             '<span><b data-progress-pct>0%</b>'
             '<button class="reset" data-reset type="button">초기화</button></span>'
             "</div>"
@@ -332,6 +332,180 @@ PROMPTS_15 = [
 ]
 
 
+# ---------------------------------------------------------------- 2탄 · 말투 데이터
+TONE_STEPS = [
+    (
+        "01",
+        "내 글 3개 모으기",
+        "카톡 · 메일 · 후기",
+        "내가 평소에 쓴 글 3개를 그대로 모읍니다. 잘 쓴 글이 아니어도 괜찮아요. 카톡 대화 2~3줄, 보낸 메일 1통, 내가 쓴 후기나 캡션 1개면 충분합니다.",
+    ),
+    (
+        "02",
+        "말투 규칙만 뽑아내기",
+        "말투 추출 프롬프트",
+        "아래 추출 프롬프트에 모은 글을 붙여넣으면 말투만 골라 규칙 5개로 정리해 줍니다. 이 규칙을 저장해 두고 새 글을 쓸 때마다 그대로 붙입니다.",
+    ),
+    (
+        "03",
+        "AI 말투 금지 목록 붙이기",
+        "금지 표현 25개",
+        "'결론적으로', '첫째, 둘째' 같은 AI 특유의 표현을 금지 목록에 넣고 쓰지 말라고 지정합니다. 이 한 줄이 빠지면 규칙을 넣어도 AI 티가 다시 올라옵니다.",
+    ),
+    (
+        "04",
+        "내 글로 다시 써서 검증",
+        "실전 예시 5종",
+        "카톡·메일·캡션·회의록·상품 답장, 다섯 상황에서 AI가 쓴 글과 내 말투로 고친 글을 비교해 보세요. 내 말투 규칙이 제대로 먹혔는지 바로 보입니다.",
+    ),
+]
+
+TONE_PROMPTS = [
+    (
+        "말투 추출 프롬프트",
+        "내 글 3개 → 말투 규칙 5개",
+        """아래는 내가 평소에 쓴 글 3개야. 이 글들에서 내 말투만 뽑아서 규칙 5개로 정리해줘.
+
+조건:
+1) 문장 길이, 종결 방식(~해요 / ~한다 / ~음), 자주 쓰는 단어, 이모지·문장부호 습관 순으로
+2) 각 규칙은 '규칙 한 줄 + 내 글에서 찾은 예 1개' 형태로
+3) 글의 내용·주제는 빼고 말투만
+4) 마지막에 '이 말투를 흉내 낼 때 조심할 점 1개'도 적어줘
+
+내 글 1: [카톡 대화 2~3줄 붙여넣기]
+내 글 2: [보낸 메일 1통 붙여넣기]
+내 글 3: [후기·캡션 등 내가 쓴 글 붙여넣기]""",
+    ),
+    (
+        "말투 적용 프롬프트",
+        "매번 쓰는 기본형",
+        """너는 아래 '내 말투 규칙'대로만 글을 써. 새로 만드는 글이 아니라 내가 쓰던 말투로 다듬는 거야.
+
+[내 말투 규칙]
+(여기에 위에서 뽑은 규칙 5개를 붙여넣기)
+
+조건:
+1) 규칙에 없는 표현은 새로 만들지 말고, 내가 쓴 예시의 단어를 우선 써줘
+2) 문장은 짧게 끊고, 한 문단은 2~3줄 이내
+3) 마지막에 '말투 규칙 중 지킨 것 / 애매한 것'을 한 줄로 체크해줘
+
+쓸 내용: [전달할 내용이나 초안 붙여넣기]""",
+    ),
+    (
+        "AI 말투 금지 프롬프트",
+        "금지 목록 + 다시 쓰기",
+        """아래 문장은 AI가 쓴 티가 나. 내 말투 규칙과 금지 목록을 지켜서 다시 써줘.
+
+[내 말투 규칙]
+(규칙 5개 붙여넣기)
+
+[금지 표현 — 하나라도 쓰면 다시 써]
+- 결론적으로 말씀드리면 / 요약하자면 / 정리하자면
+- 첫째, 둘째, 셋째 / 또한, / 따라서, / 한편,
+- ~하실 수 있습니다 / ~로 판단됩니다 / ~하는 것이 중요합니다
+- 도움이 되셨다면 / 추가로 궁금한 점이 있으시면
+- 과한 감탄사와 이모지
+
+결과는 다시 쓴 글만, 설명 없이 출력해줘.
+다시 쓸 글: [AI가 쓴 글 붙여넣기]""",
+    ),
+    (
+        "말투 학습 최종 세팅",
+        "한 번에 저장용",
+        """오늘부터 너는 내 말투로만 글을 써. 아래 규칙을 기억해 두고, 내가 따로 말하지 않아도 항상 적용해.
+
+1) 내 말투 규칙 5개: [추출한 규칙 붙여넣기]
+2) 내 말투 예시 1개: [내가 쓴 글 중 가장 나다운 1개]
+3) 금지 표현: '결론적으로', '첫째, 둘째', '~하실 수 있습니다', '도움이 되셨다면', 과한 이모지
+4) 모르는 건 아는 척하지 말고 '확인 필요'라고 한 줄로
+5) 답을 쓰기 전에 내 말투 규칙에 어긋난 문장이 있으면 고쳐서 출력해
+
+준비되면 '내 말투 세팅 완료'라고만 답해줘.""",
+    ),
+]
+
+BAN_GROUPS = [
+    ("서론·결론 상투어", ["결론적으로 말씀드리면", "요약하자면", "정리하자면 다음과 같습니다", "이처럼 정리할 수 있습니다", "다시 말해"]),
+    ("번호 나열·접속사", ["첫째, 둘째, 셋째", "또한,", "따라서,", "한편,", "그러므로"]),
+    ("지나친 격식·수동태", ["~하실 수 있습니다", "~로 판단됩니다", "~에 대해 알아보겠습니다", "~하는 것이 중요합니다", "~라고 할 수 있습니다"]),
+    ("마무리 인사", ["도움이 되셨다면 좋아요", "추가로 궁금한 점이 있으시면", "언제든지 문의해 주세요", "더 나은 결정을 위해 참고해 주세요", "많은 관심 부탁드립니다"]),
+    ("과장·상투 표현", ["매우 중요한", "혁신적인", "완벽한", "긍정적인 영향", "다양한 측면에서"]),
+]
+
+TONE_EXAMPLES = [
+    (
+        "카톡 답장 · 약속 시간 변경",
+        "안녕하세요! 요청하신 일정 변경에 대해 말씀드리겠습니다. 결론적으로 금요일 오후 7시는 어렵고, 대안으로 토요일 오전 11시를 제안드립니다. 검토 후 회신 부탁드립니다.",
+        "넵 금요일은 좀 어렵고요, 토요일 오전 11시에 보는 게 가능해요? 저는 그때 괜찮아요!",
+        "결론부터 말하고, 실제로 쓰는 말('넵', '괜찮아요')로 시작하기",
+    ),
+    (
+        "업무 메일 · 자료 회신",
+        "안녕하세요, 담당자님. 요청해 주신 자료를 아래와 같이 송부드립니다. 추가로 궁금한 점이 있으시면 언제든지 문의해 주세요. 감사합니다.",
+        "안녕하세요! 요청하신 견적서 첨부드렸어요. 확인해 보시고 수정할 부분 있으면 편하게 말씀해 주세요.",
+        "인사는 짧게, '첨부드렸어요'처럼 평소 쓰는 동사로",
+    ),
+    (
+        "인스타 캡션 · 카페 방문기",
+        "오늘은 성수동의 한 카페를 소개해 드리겠습니다. 첫째, 아늑한 인테리어. 둘째, 훌륭한 커피. 셋째, 친절한 서비스. 많은 관심 부탁드립니다.",
+        "성수동에서 커피 마시러 갔다가 사진을 다섯 장이나 찍었어요. 창가 자리는 오후 2시쯤이 제일 좋고요, 디저트는 스콘이 제일 나아요.",
+        "번호 나열을 빼고, 말하듯 문장으로 이어 쓰기",
+    ),
+    (
+        "회의록 · 결정 사항 정리",
+        "회의록을 정리해드리겠습니다. 첫째, 일정 확정. 둘째, 담당자 배정. 셋째, 다음 회의 안내. 이상입니다.",
+        "오늘 정한 건 세 개예요. 출시는 다음 주 화요일, 디자인은 지수님이, 나머지 글은 제가 맡기로 했어요. 다음 회의는 수요일 오전 10시예요.",
+        "항목 이름만 남기지 말고 '누가·언제·무엇을'을 문장에 담기",
+    ),
+    (
+        "상품 문의 답장 · 스마트스토어",
+        "문의해 주셔서 감사합니다. 해당 상품은 재고가 보유되어 있으며, 주문 후 2~3일 내 배송이 가능합니다. 추가로 궁금한 점이 있으시면 문의해 주세요.",
+        "네, 지금 재고 있어요! 오늘 주문하시면 모레까지 받아보실 수 있어요. 원하는 사이즈나 색상 있으시면 주문 메모에 적어 주세요.",
+        "감사 인사 대신 답부터, 배송 날짜는 '모레'처럼 구체적으로",
+    ),
+]
+
+TONE_CHECKS = [
+    (
+        "sample",
+        "A-1",
+        "샘플 준비",
+        [
+            "내가 쓴 글 3개를 모았다 (카톡·메일·후기 등)",
+            "그중 '나답다' 싶은 글을 하나 골랐다",
+        ],
+    ),
+    (
+        "extract",
+        "A-2",
+        "말투 추출",
+        [
+            "말투 추출 프롬프트로 규칙 5개를 뽑았다",
+            "규칙에 내가 실제로 쓰는 단어가 들어 있다",
+            "규칙을 메모장·노션에 저장했다",
+        ],
+    ),
+    (
+        "ban",
+        "A-3",
+        "금지 목록",
+        [
+            "AI 말투 금지 목록을 프롬프트 끝에 붙였다",
+            "결과에서 금지 표현이 사라졌는지 확인했다",
+        ],
+    ),
+    (
+        "verify",
+        "A-4",
+        "검증",
+        [
+            "같은 내용을 두 번 써서 말투가 같은지 비교했다",
+            "카톡·메일 등 실제 쓰는 상황 하나에 적용해 봤다",
+        ],
+    ),
+]
+
+
 # ---------------------------------------------------------------- 페이지 1
 def build_guide():
     counts = [len(g[3]) for g in CHECK_GROUPS]
@@ -560,25 +734,190 @@ def build_prompts():
     )
 
 
+# ---------------------------------------------------------------- 2탄 페이지
+def build_tone():
+    checks_total = sum(len(g[3]) for g in TONE_CHECKS)
+    idx = 0
+    groups_html = []
+    for gid, label, title, items in TONE_CHECKS:
+        rows = []
+        for text in items:
+            idx += 1
+            rows.append(
+                f'      <button class="checkitem" type="button" role="checkbox" aria-checked="false"'
+                f' data-id="t{idx}" data-group="{gid}">'
+                f'<span class="box" aria-hidden="true"></span>'
+                f'<span class="ctext">{esc(text)}</span></button>'
+            )
+        groups_html.append(
+            f"""  <div class="card cgroup" data-group="{gid}">
+    <div class="cgroup-top">
+      <h3><b>{label}</b>{esc(title)}</h3>
+      <span class="cgroup-count" data-group-count>0/{len(items)}</span>
+    </div>
+{chr(10).join(rows)}
+  </div>"""
+        )
+
+    steps_html = "\n".join(
+        f"""    <li>
+      <span class="flownum">{num}</span>
+      <div class="flowbody">
+        <h3>{esc(title)}<span>{esc(note)}</span></h3>
+        <p>{esc(body)}</p>
+      </div>
+    </li>"""
+        for num, title, note, body in TONE_STEPS
+    )
+
+    prompt_html = []
+    for i, (title, tag, body) in enumerate(TONE_PROMPTS, 1):
+        prompt_html.append(
+            f"""  <article class="pcard" id="tone-p{i}">
+    <div class="ptop">
+      <span class="pnum">{i:02d}</span>
+      <div class="ptitle"><h3>{esc(title)}</h3><p>{esc(tag)}</p></div>
+      <button class="copy" type="button" data-copy-target="#tone-p{i}-body" aria-label="{esc(title)} 프롬프트 복사">{COPY_ICON}<span class="copy-label">복사</span></button>
+    </div>
+    <div class="pbody" id="tone-p{i}-body">{rich(body)}</div>
+  </article>"""
+        )
+
+    ban_total = sum(len(g[1]) for g in BAN_GROUPS)
+    ban_html = []
+    ban_copy_lines = [f"[AI 말투 금지 목록 — 이 표현들은 쓰지 마]"]
+    for gname, items in BAN_GROUPS:
+        lis = "".join(f"<li>{esc(x)}</li>" for x in items)
+        ban_html.append(
+            f"    <div class=\"bangroup\">\n      <h4>{esc(gname)}</h4>\n      <ul class=\"banlist\">{lis}</ul>\n    </div>"
+        )
+        ban_copy_lines.append(f"- {gname}: " + ", ".join(items))
+    ban_copy = "\n".join(ban_copy_lines) + "\n\n이런 표현이 하나라도 나오면 다시 써줘."
+
+    ex_html = []
+    for i, (label, bad, good, tip) in enumerate(TONE_EXAMPLES, 1):
+        ex_html.append(
+            f"""  <article class="pcard" id="tone-ex{i}">
+    <div class="ptop">
+      <span class="pnum">{i:02d}</span>
+      <div class="ptitle"><h3>{esc(label)}</h3><p>AI 티 나는 글 → 내 말투로 다시 쓰기</p></div>
+    </div>
+    <div class="exrow">
+      <div class="exbox bad"><span class="tag">AI 티 나는 답</span>{esc(bad)}</div>
+      <div class="exbox good"><span class="tag">내 말투로 다시 쓴 답</span>{esc(good)}</div>
+    </div>
+    <p class="extip"><b>포인트</b> · {esc(tip)}</p>
+  </article>"""
+        )
+
+    return (
+        head(
+            "내 말투 AI에게 그대로 학습시키는 법 · 2탄 말투 가이드 | @ai_biseo_kr",
+            "내 글 3개로 말투를 뽑아 AI에게 그대로 학습시키는 3단계 공식. 말투 추출 프롬프트 4개, AI 말투 금지 표현 25개, 실전 예시 5종을 복붙용으로 정리했습니다.",
+            "tone-guide.html",
+        )
+        + f"""<body class="has-progress" data-storage-key="aibiseo:tone-guide:v1">
+{topbar("2탄 · 말투 가이드", progress=True, progress_label="말투 세팅 체크리스트", progress_total=checks_total)}
+<main class="wrap">
+  <div class="hero">
+    <span class="eyebrow">{SPARK}2탄 · 말투 가이드</span>
+    <h1>내 말투, AI에게<br /><em>그대로</em> 학습시키는 법</h1>
+    <p class="lead">AI가 쓴 티는 모델이 아니라 말투에서 납니다.<br />내 글 3개만 넣으면 내 말투를 규칙으로 뽑아 그대로 쓸 수 있습니다.</p>
+    <ul class="chips">
+      <li>3단계 공식</li>
+      <li>프롬프트 {len(TONE_PROMPTS)}개</li>
+      <li>금지 표현 {ban_total}개</li>
+      <li>실전 예시 {len(TONE_EXAMPLES)}종</li>
+    </ul>
+  </div>
+
+  <section id="formula">
+    <div class="sechead">
+      <span class="secnum">01</span>
+      <div><h2>내 말투 학습 3단계 공식</h2><p>모으고 → 뽑아내고 → 금지 목록으로 막습니다. 마지막은 검증이에요.</p></div>
+    </div>
+    <ul class="flow">
+{steps_html}
+    </ul>
+  </section>
+
+  <section id="prompts">
+    <div class="sechead">
+      <span class="secnum">02</span>
+      <div><h2>말투 추출 프롬프트 {len(TONE_PROMPTS)}개</h2><p>[ ] 안만 내 글로 바꿔 붙여넣으면 됩니다.</p></div>
+    </div>
+    <p class="note">1번으로 말투 규칙을 뽑고 → 2·3번으로 새 글에 적용하고 → 4번으로 한 번에 저장해 두세요.</p>
+{chr(10).join(prompt_html)}
+  </section>
+
+  <section id="ban">
+    <div class="sechead">
+      <span class="secnum">03</span>
+      <div><h2>AI 말투 금지 리스트 {ban_total}개</h2><p>이 표현이 하나라도 나오면 AI 티가 납니다. 프롬프트 끝에 그대로 붙이세요.</p></div>
+    </div>
+    <div class="card bancard">
+      <h3>AI 티 나는 표현 — 쓰지 마</h3>
+      <p class="sub">아래 표현은 내용이 아니라 습관이에요. 내 말투 규칙을 넣어도 이게 남아 있으면 결과는 다시 AI 글이 됩니다.</p>
+{chr(10).join(ban_html)}
+      <div class="bulkrow" style="margin-top:14px;margin-bottom:0">
+        <button class="btn btn-ghost" type="button" data-copy-target="#ban-copy" style="height:40px;font-size:13.5px">{COPY_ICON}<span class="copy-label">금지 목록 전체 복사</span></button>
+      </div>
+      <div class="pbody sr-only" id="ban-copy">{esc(ban_copy)}</div>
+    </div>
+  </section>
+
+  <section id="examples">
+    <div class="sechead">
+      <span class="secnum">04</span>
+      <div><h2>실전 예시 {len(TONE_EXAMPLES)}종</h2><p>같은 상황을 AI가 쓴 글과 내 말투로 고친 글로 비교합니다.</p></div>
+    </div>
+{chr(10).join(ex_html)}
+  </section>
+
+  <section id="checklist">
+    <div class="sechead">
+      <span class="secnum">05</span>
+      <div><h2>말투 세팅 체크리스트 {checks_total}개</h2><p>탭해서 체크하면 이 브라우저에 자동 저장됩니다.</p></div>
+    </div>
+{chr(10).join(groups_html)}
+  </section>
+
+{footer("index.html", "다른 자료 보기", "tone-guide.html")}
+</main>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
+"""
+    )
+
+
 # ---------------------------------------------------------------- 허브
 def build_index():
     return (
         head(
             "AI 비서 자료 모음 | @ai_biseo_kr",
-            "AI 자동화 지도 1탄 세팅 가이드와 실전 프롬프트 15선, 두 가지 자료를 한 곳에서 엽니다.",
+            "AI 자동화 지도 1탄 세팅 가이드, 실전 프롬프트 15선, 내 말투 학습 가이드 — 세 가지 자료를 한 곳에서 엽니다.",
             "index.html",
         )
         + f"""<body data-storage-key="aibiseo:index:v1">
-{topbar("자료 모음", progress=False, meta_left="<b>2</b>가지 자료", meta_right="무료")}
+{topbar("자료 모음", progress=False, meta_left="<b>3</b>가지 자료", meta_right="무료")}
 <main class="wrap">
   <div class="hero">
     <span class="eyebrow">{SPARK}자료 모음</span>
-    <h1>DM으로 받은<br /><em>두 가지 자료</em></h1>
+    <h1>DM으로 받은<br /><em>세 가지 자료</em></h1>
     <p class="lead">AI·자동화로 혼자 서비스 만들고 운영하는 과정을 도식으로 정리합니다.<br />아래에서 필요한 자료를 바로 열어 보세요.</p>
   </div>
 
   <section style="margin-top:26px">
     <ul class="hublist">
+      <li>
+        <a class="hubcard" href="tone-guide.html">
+          <span class="kicker">2탄 · 말투 가이드</span>
+          <h2>내 말투, AI에게<br />그대로 학습시키는 법</h2>
+          <p>3단계 공식 + 말투 추출 프롬프트 4개 + AI 말투 금지 표현 25개 + 실전 예시 5종</p>
+          <span class="go">열기 →</span>
+        </a>
+      </li>
       <li>
         <a class="hubcard" href="guide-01.html">
           <span class="kicker">1탄 · 세팅 가이드</span>
@@ -598,7 +937,7 @@ def build_index():
     </ul>
   </section>
 
-{footer("guide-01.html", "1탄부터 보기", "index.html", show_hub=False)}
+{footer("tone-guide.html", "2탄 말투 가이드 보기", "index.html", show_hub=False)}
 </main>
 </body>
 </html>
@@ -620,5 +959,6 @@ if __name__ == "__main__":
     (OUT / "assets" / "favicon.svg").write_text(FAVICON, encoding="utf-8")
     (OUT / "guide-01.html").write_text(build_guide(), encoding="utf-8")
     (OUT / "prompts-15.html").write_text(build_prompts(), encoding="utf-8")
+    (OUT / "tone-guide.html").write_text(build_tone(), encoding="utf-8")
     (OUT / "index.html").write_text(build_index(), encoding="utf-8")
     print("built", [p.name for p in OUT.iterdir()])

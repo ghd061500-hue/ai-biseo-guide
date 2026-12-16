@@ -737,6 +737,109 @@ mark.blank {
   color: var(--white);
 }
 
+/* 2탄 · 말투 가이드 */
+.bancard { padding: 16px 16px 14px; }
+
+.bancard h3 {
+  margin: 0 0 4px;
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.bancard .sub {
+  margin: 0 0 4px;
+  font-size: 12.5px;
+  color: var(--gray);
+  line-height: 1.55;
+}
+
+.bangroup { margin-top: 14px; }
+
+.bangroup h4 {
+  margin: 0 0 7px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--orange-deep);
+  letter-spacing: 0.02em;
+}
+
+.banlist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.banlist li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 11px 5px 8px;
+  letter-spacing: 0;
+}
+
+.banlist li::before {
+  content: "✕";
+  color: #c0553f;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.exrow { display: grid; gap: 8px; margin-top: 10px; }
+
+.exbox {
+  border-radius: 12px;
+  padding: 11px 13px;
+  font-size: 14px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  letter-spacing: 0;
+}
+
+.exbox .tag {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.exbox.bad {
+  background: #f6f1e9;
+  border: 1px solid #e9dfd0;
+  color: #7c7368;
+}
+
+.exbox.bad .tag { color: #a09486; }
+
+.exbox.good {
+  background: var(--orange-pale2);
+  border: 1px solid var(--orange-pale);
+  color: var(--ink);
+}
+
+.exbox.good .tag { color: var(--orange-deep); }
+
+.extip {
+  margin: 9px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.extip b { color: var(--orange-deep); font-weight: 800; }
+
 .disclaimer {
   margin: 18px 0 0;
   font-size: 11.5px;
