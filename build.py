@@ -4,7 +4,7 @@ import html
 import pathlib
 import re
 
-OUT = pathlib.Path("tmp/aibiseo-site")
+OUT = pathlib.Path(__file__).resolve().parent
 SITE = "https://ghd061500-hue.github.io/ai-biseo-guide/"
 
 # ---------------------------------------------------------------- 공통 조각
@@ -56,7 +56,7 @@ def head(title, desc, path):
 """
 
 
-def topbar(series, progress=True, meta_left="프롬프트 <b>15선</b> · 치트키 <b>3가지</b>"):
+def topbar(series, progress=True, meta_left="프롬프트 <b>15선</b> · 치트키 <b>3가지</b>", meta_right="복붙용"):
     if progress:
         meta = (
             '<div class="progressmeta">'
@@ -70,7 +70,7 @@ def topbar(series, progress=True, meta_left="프롬프트 <b>15선</b> · 치트
         meta = (
             '<div class="progressmeta">'
             f"<span>{meta_left}</span>"
-            "<span>복붙용</span></div>"
+            f"<span>{meta_right}</span></div>"
         )
         line = ""
     return f"""<header class="topbar">
@@ -83,7 +83,8 @@ def topbar(series, progress=True, meta_left="프롬프트 <b>15선</b> · 치트
 """
 
 
-def footer(next_href, next_label, share_title):
+def footer(next_href, next_label, share_title, show_hub=True):
+    hub_link = '\n    <a href="index.html">자료 모음</a>' if show_hub else ""
     return f"""<footer class="footer">
   <div class="fbrand">{SPARK}<span>@ai_biseo_kr</span></div>
   <p>AI·자동화로 혼자 서비스 만들고 운영하는 과정을<br />도식과 프롬프트로 정리해 올립니다.<br />다음 편도 놓치지 않게 팔로우해 두세요.</p>
@@ -93,8 +94,7 @@ def footer(next_href, next_label, share_title):
   </div>
   <p class="disclaimer">이 자료는 정보 제공 목적의 일반 안내이며, 수익이나 결과를 보장하지 않습니다.<br />결제·세무·법률 사항은 해당 서비스와 전문가 안내를 함께 확인해 주세요.</p>
   <div class="footlinks">
-    <a href="https://www.instagram.com/ai_biseo_kr/" target="_blank" rel="noopener">인스타그램</a>
-    <a href="index.html">자료 모음</a>
+    <a href="https://www.instagram.com/ai_biseo_kr/" target="_blank" rel="noopener">인스타그램</a>{hub_link}
   </div>
 </footer>
 """
@@ -569,7 +569,7 @@ def build_index():
             "index.html",
         )
         + f"""<body data-storage-key="aibiseo:index:v1">
-{topbar("자료 모음", progress=False, meta_left="<b>2</b>가지 자료")}
+{topbar("자료 모음", progress=False, meta_left="<b>2</b>가지 자료", meta_right="무료")}
 <main class="wrap">
   <div class="hero">
     <span class="eyebrow">{SPARK}자료 모음</span>
@@ -598,7 +598,7 @@ def build_index():
     </ul>
   </section>
 
-{footer("guide-01.html", "1탄부터 보기", "index.html")}
+{footer("guide-01.html", "1탄부터 보기", "index.html", show_hub=False)}
 </main>
 </body>
 </html>
