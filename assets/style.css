@@ -397,9 +397,9 @@ section { margin-top: 44px; }
 .checkitem[aria-checked="true"] .box::after { opacity: 1; transform: rotate(42deg) scale(1); }
 
 .checkitem[aria-checked="true"] .ctext {
-  color: var(--gray-light);
+  color: var(--gray);
   text-decoration: line-through;
-  text-decoration-color: var(--orange-pale);
+  text-decoration-color: #ddd2c1;
 }
 
 /* 프롬프트 카드 */

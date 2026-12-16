@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>AI 자동화 지도 1탄 · 개발비 0원 세팅 가이드 | @ai_biseo_kr</title>
+<meta name="description" content="체크리스트 24개와 복붙용 프롬프트 12개로 따라 하는 무료 배포·결제·자동 DM 세팅 순서. 체크 상태는 이 브라우저에 저장됩니다." />
+<meta name="theme-color" content="#FBF8F1" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="@ai_biseo_kr" />
+<meta property="og:title" content="AI 자동화 지도 1탄 · 개발비 0원 세팅 가이드 | @ai_biseo_kr" />
+<meta property="og:description" content="체크리스트 24개와 복붙용 프롬프트 12개로 따라 하는 무료 배포·결제·자동 DM 세팅 순서. 체크 상태는 이 브라우저에 저장됩니다." />
+<meta property="og:url" content="https://ghd061500-hue.github.io/ai-biseo-guide/guide-01.html" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body class="has-progress" data-storage-key="aibiseo:guide01:checks:v1">
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brandrow"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 2.4v5.2M12 16.4v5.2M2.4 12h5.2M16.4 12h5.2M5.2 5.2l3.7 3.7M15.1 15.1l3.7 3.7M18.8 5.2l-3.7 3.7M8.9 15.1l-3.7 3.7"/></g></svg><span>@ai_biseo_kr</span><span class="dot">·</span><span class="series">1탄 · 세팅 가이드</span></div>
+    <div class="progressline"><i data-progress-fill></i></div>
+    <div class="progressmeta"><span>세팅 체크리스트 <b data-progress-count>0 / 24</b></span><span><b data-progress-pct>0%</b><button class="reset" data-reset type="button">초기화</button></span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="eyebrow"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 2.4v5.2M12 16.4v5.2M2.4 12h5.2M16.4 12h5.2M5.2 5.2l3.7 3.7M15.1 15.1l3.7 3.7M18.8 5.2l-3.7 3.7M8.9 15.1l-3.7 3.7"/></g></svg>1탄 · 세팅 가이드</span>
+    <h1>AI 자동화 지도 1탄<br /><em>개발비 0원</em> 세팅 가이드</h1>
+    <p class="lead">기획서 한 줄에서 시작해 무료 배포 → 결제 → 자동 DM까지.<br />순서대로 체크만 하면 오늘 안에 내 서비스 하나가 라이브에 올라갑니다.</p>
+    <ul class="chips">
+      <li>체크리스트 24개</li>
+      <li>프롬프트 12개</li>
+      <li>설치 없음</li>
+      <li>무료 도구만</li>
+    </ul>
+  </div>
+
+  <section id="flow">
+    <div class="sechead">
+      <span class="secnum">01</span>
+      <div><h2>6단계 흐름</h2><p>전체 그림부터 보고 체크리스트로 내려가면 덜 헤맵니다.</p></div>
+    </div>
+    <ul class="flow">
+    <li>
+      <span class="flownum">01</span>
+      <div class="flowbody">
+        <h3>서비스 3줄 정의<span>프롬프트 1번</span></h3>
+        <p>“누구의 어떤 문제를 어떤 화면으로”를 한 줄로. 핵심 기능은 3개까지만 남깁니다.</p>
+      </div>
+    </li>
+    <li>
+      <span class="flownum">02</span>
+      <div class="flowbody">
+        <h3>랜딩 1장 + 기능 1개<span>프롬프트 3·4번</span></h3>
+        <p>화면 설계를 텍스트로 뽑고, 한 파일짜리 HTML로 만들어 로컬에서 먼저 열어 봅니다.</p>
+      </div>
+    </li>
+    <li>
+      <span class="flownum">03</span>
+      <div class="flowbody">
+        <h3>GitHub에 첫 커밋<span>프롬프트 9번</span></h3>
+        <p>저장소를 만들고 코드를 올립니다. 여기까지가 가장 오래 헤매는 구간입니다.</p>
+      </div>
+    </li>
+    <li>
+      <span class="flownum">04</span>
+      <div class="flowbody">
+        <h3>무료 클라우드 자동 배포<span>프롬프트 8번</span></h3>
+        <p>Render·Vercel에 저장소를 연결하면 push할 때마다 자동 배포. 공개 URL과 HTTPS를 확인합니다.</p>
+      </div>
+    </li>
+    <li>
+      <span class="flownum">05</span>
+      <div class="flowbody">
+        <h3>무료 DB + 결제 1건<span>프롬프트 5·6·7번</span></h3>
+        <p>Neon/Supabase로 기록이 남게 하고, PG 가입 후 1건 결제·취소까지 확인합니다. (심사 대기로 하루 이상 걸릴 수 있어요)</p>
+      </div>
+    </li>
+    <li>
+      <span class="flownum">06</span>
+      <div class="flowbody">
+        <h3>카드뉴스 → 댓글 키워드 → 자동 DM<span>프롬프트 11·12번</span></h3>
+        <p>정보성 카드뉴스로 유입을 만들고, 댓글 키워드에 DM 링크를 붙여 자료를 자동 발송합니다.</p>
+      </div>
+    </li>
+    </ul>
+  </section>
+
+  <section id="checklist">
+    <div class="sechead">
+      <span class="secnum">02</span>
+      <div><h2>체크리스트 24개</h2><p>탭해서 체크하면 이 브라우저에 자동 저장됩니다. 다시 와도 그대로예요.</p></div>
+    </div>
+  <div class="card cgroup" data-group="start">
+    <div class="cgroup-top">
+      <h3><b>A-1</b>시작 전</h3>
+      <span class="cgroup-count" data-group-count>0/5</span>
+    </div>
+      <button class="checkitem" type="button" role="checkbox" aria-checked="false" data-id="c1" data-group="start"><span class="box" aria-hidden="true"></span><span class="ctext">만들 서비스 한 줄 정의하기 — “누구의 어떤 문제를 어떤 화면으로”</span></button>
+      <button class="checkitem" type="button" role="checkbox" aria-checked="false" data-id="c2" data-group="start"><span class="box" aria-hidden="true"></span><span class="ctext">타깃 1명 구체화 (직업·상황·지불 의향)</span></button>
+      <button class="checkitem" type="button" role="checkbox" aria-checked="false" data-id="c3" data-group="start"><span class="box" aria-hidden="true"></span><span class="ctext">경쟁 서비스 3개 가격 조사</span></button>
+      <button class="checkitem" type="button" role="checkbox" aria-checked="false" data-id="c4" data-group="start"><span class="box" aria-hidden="true"></span><span class="ctext">무료로 공개할 범위 / 유료로 잠글 범위 결정</span></button>
+      <button class="checkitem" type="button" role="checkbox" aria-checked="false" data-id="c5" data-group="start"><span class="box" aria-hidden="true"></span><span class="ctext">결제 단위 결정 (예: 월 4,900원 / 건당 1,900원)</span></button>
+  </div>
+  <div class="card cgroup" data-group="legal">
+    <div class="cgroup-top">
+      <h3><b>A-2</b>사업자·법적 준비</h3>
+      <span class="cgroup-count" data-group-count>0/6</span>
+    </div>
+      <button class="checkitem" type="button" role="checkbox" aria-checked="false" data-id="c6" data-group="legal"><span class="box" aria-hidden="true"></span><span class="ctext">사업자등록 (간이과세 여부 확인)</span></button>
+      <button class="checkitem" type="button" role="checkbox" aria-checked="false" data-id="c7" data-group="legal"><span class="box" aria-hidden="true"></span><span class="ctext">통신판매업 신고 필요 여부 확인</span></button>
+      <button class="checkitem" type="button" role="checkbox" aria-checked="false" data-id="c8" data-group="legal"><span class="box" aria-hidden="true"></span><span class="ctext">이용약관 페이지 (결제·환불 조항 포함)</span></button>
+      <button class="checkitem" type="button" role="checkbox" aria-checked="false" data-id="c9" data-group="legal"><span class="box" aria-hidden="true"></span><span class="ctext">개인정보처리방침 (수집 항목·보유 기간 명시)</span></button>
+      <button class="checkitem" type="button" role="checkbox" aria-checked="false" data-id="c10" data-group="legal"><span class="box" aria-hidden="true"></span><span class="ctext">사업자 정보 표기 (상호·대표·주소·연락처·사업자번호)</span></button>
+      <button class="checkitem" type="button" role="checkbox" aria-checked="false" data-id="c11" data-group="legal"><span class="box" aria-hidden="true"></span><span class="ctext">환불·청약철회 정책 문구</span></button>
+  </div>
+  <div class="card cgroup" data-group="build">
+    <div class="cgroup-top">
+      <h3><b>A-3</b>제작·배포</h3>
+      <span class="cgroup-count" data-group-count>0/6</span>
+    </div>
+      <button class="checkitem" type="button" role="checkbox" aria-checked="false" data-id="c12" data-group="build"><span class="box" aria-hidden="true"></span><span class="ctext">프롬프트 1번으로 서비스 정의서 뽑기</span></button>
+      <button class="checkitem" type="button" role="checkbox" aria-checked="false" data-id="c13" data-group="build"><span class="box" aria-hidden="true"></span><span class="ctext">랜딩 1장 + 핵심 기능 1개만 먼저</span></button>
+      <button class="checkitem" type="button" role="checkbox" aria-checked="false" data-id="c14" data-group="build"><span class="box" aria-hidden="true"></span><span class="ctext">GitHub 저장소 생성 후 첫 커밋</span></button>
+      <button class="checkitem" type="button" role="checkbox" aria-checked="false" data-id="c15" data-group="build"><span class="box" aria-hidden="true"></span><span class="ctext">무료 클라우드(Render/Vercel) 연결 → 자동 배포</span></button>
+      <button class="checkitem" type="button" role="checkbox" aria-checked="false" data-id="c16" data-group="build"><span class="box" aria-hidden="true"></span><span class="ctext">환경변수(.env)로 키 분리, 코드에 키 하드코딩 금지</span></button>
+      <button class="checkitem" type="button" role="checkbox" aria-checked="false" data-id="c17" data-group="build"><span class="box" aria-hidden="true"></span><span class="ctext">공개 URL + HTTPS 확인, 모바일 화면 확인</span></button>
+  </div>
+  <div class="card cgroup" data-group="money">
+    <div class="cgroup-top">
+      <h3><b>A-4</b>수익화</h3>
+      <span class="cgroup-count" data-group-count>0/4</span>
+    </div>
+      <button class="checkitem" type="button" role="checkbox" aria-checked="false" data-id="c18" data-group="money"><span class="box" aria-hidden="true"></span><span class="ctext">영구 DB 연결 (Neon/Supabase 무료 플랜)</span></button>
+      <button class="checkitem" type="button" role="checkbox" aria-checked="false" data-id="c19" data-group="money"><span class="box" aria-hidden="true"></span><span class="ctext">PG 가입 심사 서류 제출</span></button>
+      <button class="checkitem" type="button" role="checkbox" aria-checked="false" data-id="c20" data-group="money"><span class="box" aria-hidden="true"></span><span class="ctext">테스트 결제 1건 → 취소까지 확인</span></button>
+      <button class="checkitem" type="button" role="checkbox" aria-checked="false" data-id="c21" data-group="money"><span class="box" aria-hidden="true"></span><span class="ctext">결제 완료 후 권한 해제 로직 확인</span></button>
+  </div>
+  <div class="card cgroup" data-group="traf">
+    <div class="cgroup-top">
+      <h3><b>A-5</b>유입</h3>
+      <span class="cgroup-count" data-group-count>0/3</span>
+    </div>
+      <button class="checkitem" type="button" role="checkbox" aria-checked="false" data-id="c22" data-group="traf"><span class="box" aria-hidden="true"></span><span class="ctext">정보성 카드뉴스 6장 발행</span></button>
+      <button class="checkitem" type="button" role="checkbox" aria-checked="false" data-id="c23" data-group="traf"><span class="box" aria-hidden="true"></span><span class="ctext">댓글 키워드 자동화 연결 (자동/가이드/세팅)</span></button>
+      <button class="checkitem" type="button" role="checkbox" aria-checked="false" data-id="c24" data-group="traf"><span class="box" aria-hidden="true"></span><span class="ctext">프로필 상단 고정 3개 + 링크 1개 정리</span></button>
+  </div>
+  </section>
+
+  <section id="prompts">
+    <div class="sechead">
+      <span class="secnum">03</span>
+      <div><h2>복붙 프롬프트 12개</h2><p>[ ] 안만 내 상황으로 바꿔 붙여넣으면 됩니다.</p></div>
+    </div>
+    <p class="note">순서대로 쓰면 좋아요. 1번으로 정의를 잡고 → 3·4번으로 화면과 랜딩을 만들고 → 5~8번으로 저장·결제·배포를 붙입니다.</p>
+  <article class="pcard" id="g1">
+    <div class="ptop">
+      <span class="pnum">01</span>
+      <div class="ptitle"><h3>서비스 정의</h3><p>아이디어를 3줄로 압축</p></div>
+      <button class="copy" type="button" data-copy-target="#g1-body" aria-label="서비스 정의 프롬프트 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">복사</span></button>
+    </div>
+    <div class="pbody" id="g1-body">나는 <mark class="blank">[타깃]</mark>의 <mark class="blank">[문제]</mark>를 해결하는 웹서비스를 만들려고 해.
+아래 형식으로 3줄로만 정리해줘. 추측은 '가정:'으로 표시해.
+1) 한 줄 정의 2) 핵심 기능 3개 3) 유료로 팔 부분 1개</div>
+  </article>
+  <article class="pcard" id="g2">
+    <div class="ptop">
+      <span class="pnum">02</span>
+      <div class="ptitle"><h3>아이디어 검증</h3><p>반대 입장에서 심판</p></div>
+      <button class="copy" type="button" data-copy-target="#g2-body" aria-label="아이디어 검증 프롬프트 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">복사</span></button>
+    </div>
+    <div class="pbody" id="g2-body">아래 아이디어를 반대 입장에서 심판해줘. 칭찬 금지.
+경쟁 3개, 사람들이 돈을 안 낼 이유 3개, 1주 안에 검증할 방법 1개.
+아이디어: <mark class="blank">[한 줄]</mark></div>
+  </article>
+  <article class="pcard" id="g3">
+    <div class="ptop">
+      <span class="pnum">03</span>
+      <div class="ptitle"><h3>화면 설계</h3><p>텍스트 와이어프레임</p></div>
+      <button class="copy" type="button" data-copy-target="#g3-body" aria-label="화면 설계 프롬프트 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">복사</span></button>
+    </div>
+    <div class="pbody" id="g3-body"><mark class="blank">[서비스]</mark>의 첫 화면을 텍스트 와이어프레임으로 그려줘.
+위→아래 순서로: 헤드라인 / 서브 / 입력 폼 / 결과 영역 / 결제 버튼 / FAQ.
+각 블록에 들어갈 실제 한국어 카피까지 써줘.</div>
+  </article>
+  <article class="pcard" id="g4">
+    <div class="ptop">
+      <span class="pnum">04</span>
+      <div class="ptitle"><h3>랜딩 페이지 코드</h3><p>한 파일 HTML+CSS+JS</p></div>
+      <button class="copy" type="button" data-copy-target="#g4-body" aria-label="랜딩 페이지 코드 프롬프트 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">복사</span></button>
+    </div>
+    <div class="pbody" id="g4-body">한 파일짜리 HTML+CSS+JS로 만들어줘. 프레임워크 없이.
+조건: 모바일 우선, Pretendard, 크림 배경(#FBF8F1), 포인트(#D96236),
+폼 제출 시 아래 결과 영역에 즉시 출력. 주석은 한국어로.</div>
+  </article>
+  <article class="pcard" id="g5">
+    <div class="ptop">
+      <span class="pnum">05</span>
+      <div class="ptitle"><h3>DB 스키마</h3><p>Postgres 최소 설계</p></div>
+      <button class="copy" type="button" data-copy-target="#g5-body" aria-label="DB 스키마 프롬프트 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">복사</span></button>
+    </div>
+    <div class="pbody" id="g5-body">이 서비스의 최소 DB 스키마를 SQL로 써줘. Postgres 기준.
+테이블 3개 이내, 각 컬럼에 용도 주석, 결제 상태 필드는 enum으로.
+서비스: <mark class="blank">[설명]</mark></div>
+  </article>
+  <article class="pcard" id="g6">
+    <div class="ptop">
+      <span class="pnum">06</span>
+      <div class="ptitle"><h3>저장 기능 붙이기</h3><p>폼 제출 → DB 저장</p></div>
+      <button class="copy" type="button" data-copy-target="#g6-body" aria-label="저장 기능 붙이기 프롬프트 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">복사</span></button>
+    </div>
+    <div class="pbody" id="g6-body">위 스키마를 사용해서 폼 제출 → DB 저장 → 새로고침해도 남게 하는
+API 코드를 Node(Express)로 작성해줘. 환경변수로 접속 문자열 처리.</div>
+  </article>
+  <article class="pcard" id="g7">
+    <div class="ptop">
+      <span class="pnum">07</span>
+      <div class="ptitle"><h3>결제 연동</h3><p>PG 단계 분해</p></div>
+      <button class="copy" type="button" data-copy-target="#g7-body" aria-label="결제 연동 프롬프트 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">복사</span></button>
+    </div>
+    <div class="pbody" id="g7-body"><mark class="blank">[페이앱/토스페이먼츠]</mark> 1건 결제를 붙이려고 해.
+필요한 순서: 가입→심사서류→키 발급→결제 요청→승인→웹훅.
+각 단계에서 내가 직접 해야 하는 일과 코드로 처리되는 일을 나눠서 알려줘.</div>
+  </article>
+  <article class="pcard" id="g8">
+    <div class="ptop">
+      <span class="pnum">08</span>
+      <div class="ptitle"><h3>배포 설정</h3><p>Render 무료 플랜</p></div>
+      <button class="copy" type="button" data-copy-target="#g8-body" aria-label="배포 설정 프롬프트 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">복사</span></button>
+    </div>
+    <div class="pbody" id="g8-body">이 프로젝트를 Render 무료 플랜에 배포하려고 해.
+필요한 파일(render.yaml, package.json 스크립트)과
+환경변수 목록, 자주 나는 에러 3개와 해결법을 알려줘.</div>
+  </article>
+  <article class="pcard" id="g9">
+    <div class="ptop">
+      <span class="pnum">09</span>
+      <div class="ptitle"><h3>QA·에러 점검</h3><p>배포 후 터질 지점 10개</p></div>
+      <button class="copy" type="button" data-copy-target="#g9-body" aria-label="QA·에러 점검 프롬프트 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">복사</span></button>
+    </div>
+    <div class="pbody" id="g9-body">이 코드에서 배포 후 터질 만한 지점 10개를 찾아줘.
+우선순위(치명/보통/사소)와 각각 한 줄 수정안을 붙여줘.
+코드: <mark class="blank">[붙여넣기]</mark></div>
+  </article>
+  <article class="pcard" id="g10">
+    <div class="ptop">
+      <span class="pnum">10</span>
+      <div class="ptitle"><h3>약관·정책 초안</h3><p>월 구독 서비스 기준</p></div>
+      <button class="copy" type="button" data-copy-target="#g10-body" aria-label="약관·정책 초안 프롬프트 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">복사</span></button>
+    </div>
+    <div class="pbody" id="g10-body">쇼핑몰이 아닌 '월 구독 웹서비스' 기준으로
+이용약관 / 개인정보처리방침 / 환불정책 초안을 작성해줘.
+법률 자문이 아님을 문서 상단에 명시하고, 사업자 정보 기입 칸은 <mark class="blank">[ ]</mark>로 비워둬.
+서비스: <mark class="blank">[설명]</mark></div>
+  </article>
+  <article class="pcard" id="g11">
+    <div class="ptop">
+      <span class="pnum">11</span>
+      <div class="ptitle"><h3>카드뉴스 카피</h3><p>인스타 6장 분할</p></div>
+      <button class="copy" type="button" data-copy-target="#g11-body" aria-label="카드뉴스 카피 프롬프트 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">복사</span></button>
+    </div>
+    <div class="pbody" id="g11-body">아래 내용을 인스타 카드뉴스 6장으로 나눠줘.
+각 장: 15자 이내 헤드라인 + 25자 이내 서브 + 도식 아이디어 1줄.
+1장은 훅, 6장은 '댓글 키워드 → DM' CTA로 끝내줘.
+내용: <mark class="blank">[요약]</mark></div>
+  </article>
+  <article class="pcard" id="g12">
+    <div class="ptop">
+      <span class="pnum">12</span>
+      <div class="ptitle"><h3>자동 DM 문구</h3><p>대댓글 3종 + 오프닝 DM 2종</p></div>
+      <button class="copy" type="button" data-copy-target="#g12-body" aria-label="자동 DM 문구 프롬프트 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">복사</span></button>
+    </div>
+    <div class="pbody" id="g12-body">인스타 댓글 키워드 자동화의 대댓글 3종과 오프닝 DM 2종을 써줘.
+조건: 과장·수익 보장 표현 금지, 3줄 이내, 링크 버튼 1개 유도.
+키워드: 자동 / 가이드 / 세팅</div>
+  </article>
+  </section>
+
+<footer class="footer">
+  <div class="fbrand"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 2.4v5.2M12 16.4v5.2M2.4 12h5.2M16.4 12h5.2M5.2 5.2l3.7 3.7M15.1 15.1l3.7 3.7M18.8 5.2l-3.7 3.7M8.9 15.1l-3.7 3.7"/></g></svg><span>@ai_biseo_kr</span></div>
+  <p>AI·자동화로 혼자 서비스 만들고 운영하는 과정을<br />도식과 프롬프트로 정리해 올립니다.<br />다음 편도 놓치지 않게 팔로우해 두세요.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="prompts-15.html">프롬프트 15선 보기</a>
+    <button class="btn btn-ghost" type="button" data-share="https://ghd061500-hue.github.io/ai-biseo-guide/guide-01.html"><span class="copy-label">공유하기</span></button>
+  </div>
+  <p class="disclaimer">이 자료는 정보 제공 목적의 일반 안내이며, 수익이나 결과를 보장하지 않습니다.<br />결제·세무·법률 사항은 해당 서비스와 전문가 안내를 함께 확인해 주세요.</p>
+  <div class="footlinks">
+    <a href="https://www.instagram.com/ai_biseo_kr/" target="_blank" rel="noopener">인스타그램</a>
+    <a href="index.html">자료 모음</a>
+  </div>
+</footer>
+
+</main>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

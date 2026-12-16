@@ -491,7 +491,7 @@ def build_prompts():
   <div class="hero">
     <span class="eyebrow">{SPARK}프롬프트 팩</span>
     <h1>실전 프롬프트 <em>15선</em><br />+ 치트키 3가지</h1>
-    <p class="lead">복붙한 뒤 <strong>[ ]</strong> 안만 내 상황으로 바꾸면 됩니다.<br />모든 프롬프트에 ‘역할+기준 → 예시 → 자기검증’이 들어 있어요.</p>
+    <p class="lead">복붙한 뒤 <strong>[&nbsp;]</strong> 안만 내 상황으로 바꾸면 됩니다.<br />모든 프롬프트에 ‘역할+기준 → 예시 → 자기검증’이 들어 있어요.</p>
     <ul class="chips">
       <li>프롬프트 {len(PROMPTS_15)}개</li>
       <li>카테고리 {len(CATS)}개</li>
