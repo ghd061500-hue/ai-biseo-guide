@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>코딩 없이 5분, 브랜드 웹 5가지 · 3탄 프롬프트 | @ai_biseo_kr</title>
+<meta name="description" content="코딩 1도 모르는 사람이 AI 프롬프트 한 줄로 5분 만에 만드는 브랜드 웹 5가지. 럭셔리 3D 향수·네온 스니커즈 드롭·미니멀 테크 쇼케이스·레트로 픽셀 게임·감성 에디토리얼 매거진의 복붙용 프롬프트와 3단계 세팅법." />
+<meta name="theme-color" content="#FBF8F1" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="@ai_biseo_kr" />
+<meta property="og:title" content="코딩 없이 5분, 브랜드 웹 5가지 · 3탄 프롬프트 | @ai_biseo_kr" />
+<meta property="og:description" content="AI 프롬프트 한 줄로 완성하는 브랜드 웹 5가지. 복붙용 프롬프트 5개 + 3단계로 화면에 띄우는 법." />
+<meta property="og:url" content="https://ghd061500-hue.github.io/ai-biseo-guide/web-5styles.html" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/style.css" />
+<style>
+  .stylegrid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:0 0 18px; }
+  .stylegrid .sg { border-radius:14px; overflow:hidden; border:1px solid var(--border); background:var(--white); }
+  .stylegrid .sg .sw { height:86px; }
+  .stylegrid .sg .sl { padding:8px 10px 9px; font-size:12.5px; font-weight:700; color:var(--ink); }
+  .stylegrid .sg .sl span { display:block; font-weight:600; color:var(--gray); font-size:11px; margin-top:2px; }
+  .sw1 { background:radial-gradient(120% 90% at 50% 20%,#5a1d24,#200a10 60%,#0d0407); }
+  .sw2 { background:radial-gradient(90% 80% at 20% 70%,#ff2d95,#3a0a4a 55%,#05050c); }
+  .sw3 { background:linear-gradient(160deg,#ffffff,#dcdce2); }
+  .sw4 { background:repeating-linear-gradient(0deg,#0f0a2e 0 6px,#141038 6px 12px); }
+  .sw5 { background:linear-gradient(150deg,#f2ece2,#cdbfae); }
+  .stepnote { font-size:13px; color:var(--ink-soft); }
+  .stepnote b { color:var(--orange-deep); }
+  .mini { margin:10px 0 0; padding-left:18px; font-size:13px; color:var(--ink-soft); line-height:1.7; }
+  .mini li { margin-bottom:3px; }
+  .pbody { white-space:pre-wrap; }
+  .tagrow { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tagrow span { font-size:11.5px; font-weight:700; color:var(--orange-deep); background:var(--orange-pale2); border:1px solid var(--orange-pale); border-radius:999px; padding:4px 9px; }
+</style>
+</head>
+<body data-storage-key="aibiseo:web5:v1">
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brandrow"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 2.4v5.2M12 16.4v5.2M2.4 12h5.2M16.4 12h5.2M5.2 5.2l3.7 3.7M15.1 15.1l3.7 3.7M18.8 5.2l-3.7 3.7M8.9 15.1l-3.7 3.7"/></g></svg><span>@ai_biseo_kr</span><span class="dot">·</span><span class="series">3탄 · 브랜드 웹 5가지</span></div>
+    <div class="progressmeta"><span><b>5</b>가지 프롬프트</span><span><b>3</b>단계 세팅</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="eyebrow"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 2.4v5.2M12 16.4v5.2M2.4 12h5.2M16.4 12h5.2M5.2 5.2l3.7 3.7M15.1 15.1l3.7 3.7M18.8 5.2l-3.7 3.7M8.9 15.1l-3.7 3.7"/></g></svg>3탄 · 5 STYLES</span>
+    <h1>코딩 없이 5분,<br /><em>브랜드 웹</em> 5가지</h1>
+    <p class="lead">디자인 툴도, 코딩도 필요 없습니다.<br />AI에게 프롬프트 한 줄 붙여넣으면 5분 뒤 이 화면이 나옵니다.</p>
+    <ul class="chips">
+      <li>프롬프트 5개</li>
+      <li>브라우저 미리보기</li>
+      <li>비용 없이 띄우기</li>
+    </ul>
+  </div>
+
+  <section id="steps">
+    <div class="sechead">
+      <span class="secnum">01</span>
+      <div><h2>3단계면 화면에 뜹니다</h2><p>AI에게 만들게 하고 → 내 브라우저로 열고 → 링크로 띄웁니다.</p></div>
+    </div>
+    <ul class="flow">
+      <li>
+        <span class="flownum">01</span>
+        <div class="flowbody">
+          <h3>프롬프트 붙여넣기<span>Claude · ChatGPT</span></h3>
+          <p>아래 5가지 중 하나를 복사해 그대로 붙여넣습니다. 답이 오면 <b>HTML 코드 한 덩어리</b>가 나옵니다. “파일 하나로 만들어줘”라는 말이 프롬프트 안에 이미 들어 있어요.</p>
+        </div>
+      </li>
+      <li>
+        <span class="flownum">02</span>
+        <div class="flowbody">
+          <h3>내 브라우저로 열어보기<span>미리보기</span></h3>
+          <p>받은 코드를 <b>index.html</b>이라는 이름으로 저장하고 더블클릭하면 브라우저에서 바로 열립니다. AI 화면 안의 미리보기로 먼저 봐도 되고, 휴대폰에서 보고 싶으면 3단계로 넘어가세요.</p>
+        </div>
+      </li>
+      <li>
+        <span class="flownum">03</span>
+        <div class="flowbody">
+          <h3>비용 없이 바로 띄우는 법<span>링크 만들기</span></h3>
+          <p>GitHub Pages에 올리거나, 폴더를 통째로 끌어다 놓는 배포 서비스(Netlify Drop 등)를 쓰면 <b>주소 하나</b>가 생깁니다. 카톡·인스타 프로필에 그 링크를 그대로 붙이면 끝.</p>
+        </div>
+      </li>
+    </ul>
+    <p class="note">처음엔 한 번에 안 나옵니다. 그럴 때는 “지금 화면에서 글자가 겹쳐. 모바일 9:16 기준으로 여백 다시 잡아줘”처럼 <b>고칠 곳만 짚어서</b> 다시 요청하면 두세 번 안에 잡힙니다.</p>
+  </section>
+
+  <section id="styles">
+    <div class="sechead">
+      <span class="secnum">02</span>
+      <div><h2>5가지 스타일 프롬프트</h2><p>[ ] 안의 브랜드명·제품명만 내 것으로 바꿔 붙여넣으세요.</p></div>
+    </div>
+
+    <div class="stylegrid">
+      <div class="sg"><div class="sw sw1"></div><div class="sl">01 럭셔리 3D 향수<span>유리병 · 금빛 파티클</span></div></div>
+      <div class="sg"><div class="sw sw2"></div><div class="sl">02 네온 스니커즈<span>카운트다운 · 글로우</span></div></div>
+      <div class="sg"><div class="sw sw3"></div><div class="sl">03 미니멀 테크<span>화이트 · 패럴랙스</span></div></div>
+      <div class="sg"><div class="sw sw4"></div><div class="sl">04 레트로 픽셀 게임<span>8비트 · 아케이드</span></div></div>
+      <div class="sg"><div class="sw sw5"></div><div class="sl">05 감성 매거진<span>세리프 · 비대칭 그리드</span></div></div>
+      <div class="sg" style="display:flex;align-items:center;padding:12px"><div class="stepnote">같은 프롬프트에 <b>브랜드명만</b> 바꿔도 전혀 다른 사이트가 나옵니다.</div></div>
+    </div>
+
+  <article class="pcard" id="s1">
+    <div class="ptop">
+      <span class="pnum">01</span>
+      <div class="ptitle"><h3>럭셔리 3D 향수 브랜드</h3><p>유리 향수병이 떠오르는 히어로</p></div>
+      <button class="copy" type="button" data-copy-target="#s1-body" aria-label="럭셔리 3D 향수 프롬프트 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">복사</span></button>
+    </div>
+    <div class="pbody" id="s1-body">너는 럭셔리 뷰티 브랜드의 아트디렉터야. 브랜드 <mark class="blank">[MAISON LUMIÈRE]</mark>의 향수 <mark class="blank">[NUIT D'OR]</mark> 원페이지 랜딩을, 모바일 9:16(1080×1920) 기준 HTML 한 파일로 만들어줘. 외부 라이브러리·외부 이미지 없이 CSS와 Canvas만 써.
+
+[분위기]
+- 배경은 딥 버건디에서 거의 검정으로 떨어지는 그라데이션, 중앙에 금빛 방사형 광원
+- serif 계열 대문자, 자간을 넓게. 색은 금(#E8C489)과 아이보리
+
+[구성]
+1) 상단 얇은 내비: 브랜드명(자간 0.3em) + SHOP / STORY / CART
+2) 히어로: 반투명 유리 향수병이 아주 천천히 떠오르는 모션(6초 주기, 사인파). 주변에 금빛 먼지 파티클 90개가 위로 흐르며 흔들림(Canvas)
+3) 제품명 158px, 금색 그라데이션 텍스트 + 얇은 금색 라인 + 'EAU DE PARFUM · 50ML'
+4) 'Discover the scent' 아웃라인 버튼
+5) 스크롤하면 향조 3단(TOP / HEART / BASE)이 얇은 금색 구분선과 함께 차례로 나타남
+6) 마지막에 상품 카드: 작은 병 이미지, 이름, ₩128,000, 'ADD TO BAG' 버튼
+
+[모션]
+- 모든 등장은 ease-out, 0.6~1.2초. 스크롤에 따라 부드럽게 따라오게
+- 파티클과 떠오르는 모션은 멈추지 않게(정지 이미지처럼 보이면 실패)</div>
+    <div class="tagrow"><span>다크 럭셔리</span><span>Canvas 파티클</span><span>세리프</span></div>
+  </article>
+
+  <article class="pcard" id="s2">
+    <div class="ptop">
+      <span class="pnum">02</span>
+      <div class="ptitle"><h3>네온 사이버 스니커즈 드롭</h3><p>실시간 카운트다운이 도는 한정판</p></div>
+      <button class="copy" type="button" data-copy-target="#s2-body" aria-label="네온 스니커즈 프롬프트 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">복사</span></button>
+    </div>
+    <div class="pbody" id="s2-body">너는 스트릿웨어 브랜드 <mark class="blank">[VOLT]</mark>의 웹디자이너야. 한정판 스니커즈 <mark class="blank">[NIGHT RUNNER]</mark> 드롭 페이지를 모바일 9:16(1080×1920) HTML 한 파일로 만들어줘. 외부 라이브러리 없이.
+
+[분위기]
+- 배경 거의 검정(#05050c). 왼쪽엔 마젠타, 오른쪽엔 시안 글로우
+- 하단에 원근감 있는 네온 그리드 바닥(Canvas, 계속 흐르게)
+- 대담한 산세리프, 대문자, 아주 좁은 자간
+
+[구성]
+1) 상단: 로고 VOLT® + 'DROP 004 · SEOUL' 아웃라인 배지
+2) 초대형 헤드라인 'NIGHT / RUNNER' — 첫 줄은 외곽선만, 둘째 줄은 마젠타→시안 그라데이션
+3) 제품 이미지가 살짝 떠서 흔들림. 주변에 연기 같은 글로우
+4) 하단 반투명 유리 패널(blur): 'DROP CLOSES IN' + 시:분:초 카운트다운(1초마다 실제로 줄어들게)
+5) 잔여 수량 바 '137 / 500 PAIRS LEFT' — 로드되면 채워지는 애니메이션
+6) 'ENTER THE DROP' 그라데이션 버튼 + 'NOTIFY' 아웃라인 버튼
+7) 하단 띠: 흐르는 텍스트 'LIMITED 500 · SEOUL 22:00 KST · NO RESTOCK'
+8) 스크롤하면 사이즈 선택(240~280)과 가격 ₩189,000 섹션
+
+[모션]
+- 카운트다운·띠·그리드는 멈추지 않게. 나머지는 등장 시 0.3초 페이드 업</div>
+    <div class="tagrow"><span>네온</span><span>실시간 카운트다운</span><span>글래스 패널</span></div>
+  </article>
+
+  <article class="pcard" id="s3">
+    <div class="ptop">
+      <span class="pnum">03</span>
+      <div class="ptitle"><h3>미니멀 테크 제품 쇼케이스</h3><p>화이트 · 여백 · 스크롤 패럴랙스</p></div>
+      <button class="copy" type="button" data-copy-target="#s3-body" aria-label="미니멀 테크 프롬프트 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">복사</span></button>
+    </div>
+    <div class="pbody" id="s3-body">너는 테크 브랜드 <mark class="blank">[AURA]</mark>의 프로덕트 디자이너야. 무선 헤드폰 <mark class="blank">[AURA ONE]</mark> 제품 페이지를 모바일 9:16(1080×1920) HTML 한 파일로 만들어줘. 외부 라이브러리 없이.
+
+[분위기]
+- 배경 #f3f3f5, 위쪽은 흰색으로 밝아지는 라디얼 그라데이션
+- 색은 검정·회색·실버만. 그림자와 여백으로 고급스러움을 냄
+- 애플 제품 페이지처럼 아주 큰 헤드라인과 넉넉한 여백
+
+[구성]
+1) 상단: AURA 로고(자간 0.34em) + Overview / Specs / Buy
+2) 'NEW · AURA ONE' 작은 키커
+3) 헤드라인 'Sound, weightless.' — 두 줄, 둘째 줄은 회색
+4) 제품 이미지가 중앙에 크게. 스크롤하면 본문보다 느리게 움직이는 패럴랙스 + 살짝 축소
+5) 제품 아래 유리 카드 3개: 98g / 40h / −42dB (각각 라벨: 무게·재생 시간·노이즈 캔슬링)
+6) 가격 ₩449,000(취소선 ₩529,000) + '구매하기' 검정 알약 버튼
+7) 스크롤하면 흰 섹션: '하루 종일, 아무 소리도 없이.' + 큰 숫자 카드 2개(8 mic / 5 min)
+
+[모션]
+- 스크롤 위치에 따라 제품이 부드럽게 따라오게. 텍스트는 0.4초 페이드 업
+- 화면에 흰 여백이 충분히 남도록. 요소를 꽉 채우지 말 것</div>
+    <div class="tagrow"><span>미니멀</span><span>패럴랙스</span><span>스펙 카드</span></div>
+  </article>
+
+  <article class="pcard" id="s4">
+    <div class="ptop">
+      <span class="pnum">04</span>
+      <div class="ptitle"><h3>레트로 픽셀 게임 이벤트</h3><p>8비트 화면 · 아케이드 버튼</p></div>
+      <button class="copy" type="button" data-copy-target="#s4-body" aria-label="레트로 픽셀 게임 프롬프트 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">복사</span></button>
+    </div>
+    <div class="pbody" id="s4-body">너는 8비트 아케이드 게임 브랜드 <mark class="blank">[PIXEL QUEST]</mark>의 웹디자이너야. 시즌2 오픈 이벤트 페이지를 모바일 9:16(1080×1920) HTML 한 파일로 만들어줘. Canvas만 사용하고 외부 라이브러리·폰트는 쓰지 마.
+
+[분위기]
+- 남색 밤하늘 그라데이션, 별, 큰 픽셀 달, 겹겹의 산, 초록 타일 바닥
+- 모든 글자를 5×7 도트 폰트로 직접 그려서(캔버스에 사각형 픽셀) 진짜 게임 화면처럼
+- 스캔라인과 비네트를 얹어 CRT 느낌
+
+[구성]
+1) 상단: PIXEL QUEST 로고(네온 그린) + 코인 카운터
+2) HUD: SCORE 084200 / HI 120000 / LV.07 — 점수는 실제로 조금씩 올라가게
+3) 중앙: 도트 캐릭터가 제자리에서 뛰고, 슬라임이 지나가고, 코인이 떠다님
+4) 'PRESS START' 깜빡이는 텍스트
+5) 큰 아케이드 버튼 2개: PLAY NOW / HOW TO PLAY (아래쪽에 8px 그림자)
+6) 스크롤하면 '이번 주 TOP 3' 랭킹 표(1위·2위·3위, 내 기록 강조)와 JOIN 버튼
+
+[모션]
+- 캐릭터 점프, 코인 회전, 별 반짝임, PRESS START 점멸이 계속 돌아가게
+- 픽셀은 절대 흐리게 보이지 않게(정수 좌표에 그리기)</div>
+    <div class="tagrow"><span>8비트</span><span>도트 폰트 직접 그리기</span><span>아케이드</span></div>
+  </article>
+
+  <article class="pcard" id="s5">
+    <div class="ptop">
+      <span class="pnum">05</span>
+      <div class="ptitle"><h3>감성 에디토리얼 매거진</h3><p>세리프 · 비대칭 그리드 · 드롭캡</p></div>
+      <button class="copy" type="button" data-copy-target="#s5-body" aria-label="감성 매거진 프롬프트 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">복사</span></button>
+    </div>
+    <div class="pbody" id="s5-body">너는 라이프스타일 매거진 <mark class="blank">[SLOW SUNDAY]</mark>의 아트디렉터야. 카페 에디션 VOL.04 표지 페이지를 모바일 9:16(1080×1920) HTML 한 파일로 만들어줘. 외부 라이브러리 없이.
+
+[분위기]
+- 배경은 크림(#f1ebe1), 글자는 잉크색(#1a1713). 색은 단정하게 두세 개만
+- 세리프 헤드라인 + 산세리프 본문, 자간과 행간을 넉넉하게
+- 잡지처럼 비대칭 그리드: 큰 사진 한 장 + 좁은 텍스트 칼럼
+
+[구성]
+1) 상단 매스트헤드 'SLOW SUNDAY'(자간 0.3em) + VOL.04 · SEOUL, 얇은 가로 괘선
+2) 'CAFÉ EDIT — 겨울의 오후' 작은 키커
+3) 초대형 세리프 제목 'The Slow Sunday' — 'Slow'만 이탤릭·강조색
+4) 왼쪽 좁은 칼럼: 첫 글자가 3줄 높이로 커지는 드롭캡, 이어지는 짧은 리드 문단
+5) 오른쪽에 세로로 긴 카페 사진, 사진이 위에서부터 부드럽게 드러나는 마스크 애니메이션
+6) 사진 캡션, WORDS / PHOTOS / ISSUE 메타 정보, 'READ THE STORY →' 밑줄 링크
+7) 아래에 가로로 넓은 두 번째 사진 + 그 위에 세리프 캡션
+8) 스크롤하면 'IN THIS ISSUE' 목록 3개(01·02·03, 제목 + 읽는 시간)
+
+[모션]
+- 사진은 scale 1.1 → 1로 천천히 안정되게, 텍스트는 0.2초 간격으로 차례로
+- 화면이 정적이지 않도록 사진과 제목에 아주 미세한 움직임을 넣어줘</div>
+    <div class="tagrow"><span>세리프</span><span>드롭캡</span><span>비대칭 그리드</span></div>
+  </article>
+  </section>
+
+  <section id="tips">
+    <div class="sechead">
+      <span class="secnum">03</span>
+      <div><h2>결과를 살리는 5가지</h2><p>같은 프롬프트도 이걸 붙이면 퀄리티가 달라집니다.</p></div>
+    </div>
+    <ul class="mini">
+      <li><b>화면 비율을 먼저 못 박기</b> — “모바일 9:16(1080×1920) 기준”을 첫 줄에 넣으세요.</li>
+      <li><b>파일 하나로</b> — “HTML 한 파일, 외부 라이브러리·외부 이미지 없이”가 재현율을 높입니다.</li>
+      <li><b>모션을 구체적으로</b> — “6초 주기로 떠오르게”, “1초마다 실제로 줄어들게”처럼 숫자로 적으세요.</li>
+      <li><b>색을 두 개로 제한</b> — 배경 1 + 포인트 1. 색이 늘면 급격히 싸 보입니다.</li>
+      <li><b>고칠 때는 한 가지만</b> — “글자가 겹쳐”, “여백이 부족해”처럼 한 번에 하나씩 짚으면 훨씬 빨리 잡힙니다.</li>
+    </ul>
+    <p class="note">제품 사진이 있다면 “제품 이미지는 내가 넣을 테니 &lt;img&gt; 자리만 만들어줘”라고 한 줄 붙이세요. 사진 위에 글자가 겹치지 않게 여백까지 잡아 줍니다.</p>
+  </section>
+
+<footer class="footer">
+  <div class="fbrand"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 2.4v5.2M12 16.4v5.2M2.4 12h5.2M16.4 12h5.2M5.2 5.2l3.7 3.7M15.1 15.1l3.7 3.7M18.8 5.2l-3.7 3.7M8.9 15.1l-3.7 3.7"/></g></svg><span>@ai_biseo_kr</span></div>
+  <p>AI·자동화로 혼자 서비스 만들고 운영하는 과정을<br />도식과 프롬프트로 정리해 올립니다.<br />다음 편도 놓치지 않게 팔로우해 두세요.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="index.html">자료 모음 보기</a>
+    <button class="btn btn-ghost" type="button" data-share="https://ghd061500-hue.github.io/ai-biseo-guide/web-5styles.html"><span class="copy-label">공유하기</span></button>
+  </div>
+  <p class="disclaimer">이 자료는 정보 제공 목적의 일반 안내이며, 수익이나 결과를 보장하지 않습니다.<br />결과물의 저작권·상표·초상권은 사용 전에 한 번 더 확인해 주세요.</p>
+  <div class="footlinks">
+    <a href="https://www.instagram.com/ai_biseo_kr/" target="_blank" rel="noopener">인스타그램</a>
+    <a href="tone-guide.html">2탄 말투 가이드</a>
+    <a href="prompts-15.html">프롬프트 15선</a>
+  </div>
+</footer>
+
+</main>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
