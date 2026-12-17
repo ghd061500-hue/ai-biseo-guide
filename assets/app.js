@@ -2,6 +2,18 @@
 (function () {
   "use strict";
 
+  var EN = document.documentElement.lang && document.documentElement.lang.toLowerCase().indexOf("en") === 0;
+  var T = {
+    copyFail: EN ? "Couldn't copy. Long-press to copy manually." : "복사가 안 됐어요. 길게 눌러 직접 복사해 주세요",
+    copied: EN ? "Copied!" : "복사됨!",
+    copiedOk: EN ? "Copied. Just paste it." : "복사됐어요. 붙여넣기만 하세요",
+    linkCopied: EN ? "Link copied" : "링크를 복사했어요",
+    linkIs: EN ? "Link: " : "링크: ",
+    clearConfirm: EN ? "Clear all checked items?" : "체크한 항목을 모두 지울까요?",
+    cleared: EN ? "Checklist cleared" : "체크리스트를 비웠어요",
+    copyAll: EN ? "All prompts copied at once" : "프롬프트를 한 번에 복사했어요"
+  };
+
   var ICON_CHECK =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
 
@@ -71,12 +83,12 @@
     var original = btn.getAttribute("data-original-label") || (label ? label.textContent : "복사하기");
     btn.setAttribute("data-original-label", original);
     if (!ok) {
-      toast("복사가 안 됐어요. 길게 눌러 직접 복사해 주세요");
+      toast(T.copyFail);
       return;
     }
     btn.classList.add("done");
-    if (label) label.textContent = "복사됨!";
-    toast("복사됐어요. 붙여넣기만 하세요");
+    if (label) label.textContent = T.copied;
+    toast(T.copiedOk);
     setTimeout(function () {
       btn.classList.remove("done");
       if (label) label.textContent = original;
@@ -114,7 +126,7 @@
       return;
     }
     copyText(url).then(function (ok) {
-      toast(ok ? "링크를 복사했어요" : "링크: " + url);
+      toast(ok ? T.linkCopied : T.linkIs + url);
     });
   });
 
@@ -186,11 +198,11 @@
     if (reset) {
       reset.addEventListener("click", function () {
         if (!Object.keys(state).length) return;
-        if (window.confirm("체크한 항목을 모두 지울까요?")) {
+        if (window.confirm(T.clearConfirm)) {
           state = {};
           save();
           paint();
-          toast("체크리스트를 비웠어요");
+          toast(T.cleared);
         }
       });
     }
@@ -256,7 +268,7 @@
     if (!list) return;
     copyText(list).then(function (ok) {
       flash(btn, ok);
-      if (ok) toast("프롬프트를 한 번에 복사했어요");
+      if (ok) toast(T.copyAll);
     });
   });
 })();
