@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>클로드 Projects 30초 세팅 — 지침 템플릿 3종 | @ai_biseo_kr</title>
+<meta name="description" content="클로드 프로젝트 지침 세 칸(역할·말투·출력 형식)만 채워 두면, 그다음부터는 주제 한 줄로 내 말투 그대로 나옵니다. 업무 보고용·SNS 글쓰기용·고객 응대용 지침 템플릿 3종과 세팅 3단계." />
+<meta name="theme-color" content="#FBF8F1" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="@ai_biseo_kr" />
+<meta property="og:title" content="클로드 Projects 30초 세팅 — 지침 템플릿 3종" />
+<meta property="og:description" content="매번 말투 설명을 붙여 넣지 마세요. 프로젝트 지침 세 칸이면 끝 — 템플릿 3종 그대로 복사." />
+<meta property="og:url" content="https://ghd061500-hue.github.io/ai-biseo-guide/claude-projects.html" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/style.css" />
+<style>
+  .pbody { white-space:pre-wrap; }
+  .fields { display:grid; gap:10px; margin:14px 0 0; }
+  .fields .fd { border:1px solid var(--border); background:var(--white); border-radius:14px; padding:14px 16px; }
+  .fields .fd .k { font-family:var(--mono, ui-monospace, monospace); font-size:11.5px; font-weight:800;
+    letter-spacing:.14em; color:var(--orange-deep); }
+  .fields .fd h3 { margin:4px 0 5px; font-size:15.5px; }
+  .fields .fd p { margin:0; font-size:13px; color:var(--ink-soft); line-height:1.65; }
+  .fields .fd .ex { display:block; margin-top:8px; font-size:12.5px; color:var(--gray); line-height:1.6; }
+  .compare { display:grid; gap:10px; margin:14px 0 0; }
+  .compare .cp { border:1px solid var(--border); background:var(--white); border-radius:14px; padding:14px 16px; }
+  .compare .cp .t { font-size:11.5px; font-weight:800; letter-spacing:.14em; color:var(--orange-deep); }
+  .compare .cp.before .t { color:#B4452A; }
+  .compare .cp p { margin:6px 0 0; font-size:13px; color:var(--ink-soft); line-height:1.7; }
+  .compare .cp b { color:var(--ink); }
+  .langswitch { display:inline-flex; align-items:center; gap:6px; margin-top:10px; font-size:12.5px; font-weight:800;
+    color:var(--orange-deep); text-decoration:none; border:1px solid var(--orange-pale); background:var(--orange-pale2);
+    border-radius:999px; padding:6px 12px; }
+  .steps3 { display:grid; gap:10px; margin:14px 0 0; }
+  .steps3 .st { display:grid; grid-template-columns:36px 1fr; gap:12px; border:1px solid var(--border);
+    background:var(--white); border-radius:14px; padding:14px 16px; }
+  .steps3 .st .n { width:28px; height:28px; border-radius:50%; background:var(--ink); color:#fff; font-size:13px;
+    font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .steps3 .st h3 { margin:0 0 4px; font-size:15px; }
+  .steps3 .st p { margin:0; font-size:13px; color:var(--ink-soft); line-height:1.7; }
+  .steps3 .st code { font-size:12.5px; background:#F3F0E8; border-radius:6px; padding:2px 6px; }
+  .note { margin:14px 0 0; font-size:12.5px; color:var(--ink-soft); line-height:1.7; background:#F7F4EC;
+    border-left:3px solid var(--orange-pale); padding:10px 12px; border-radius:0 10px 10px 0; }
+  .mini { margin:10px 0 0; padding-left:18px; font-size:13px; color:var(--ink-soft); line-height:1.7; }
+  .mini li { margin-bottom:4px; }
+</style>
+</head>
+<body data-storage-key="aibiseo:claudeprojects:v1">
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brandrow"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 2.4v5.2M12 16.4v5.2M2.4 12h5.2M16.4 12h5.2M5.2 5.2l3.7 3.7M15.1 15.1l3.7 3.7M18.8 5.2l-3.7 3.7M8.9 15.1l-3.7 3.7"/></g></svg><span>@ai_biseo_kr</span><span class="dot">·</span><span class="series">7탄 · 클로드 Projects</span></div>
+    <div class="progressmeta"><span><b>3</b>종 지침</span><span>30초 세팅</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="eyebrow"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 2.4v5.2M12 16.4v5.2M2.4 12h5.2M16.4 12h5.2M5.2 5.2l3.7 3.7M15.1 15.1l3.7 3.7M18.8 5.2l-3.7 3.7M8.9 15.1l-3.7 3.7"/></g></svg>7TH · CLAUDE PROJECTS</span>
+    <h1>클로드한테 내 말투,<br /><em>한 번만 세팅하세요</em></h1>
+    <p class="lead">프롬프트마다 말투 설명을 붙여 넣고 계셨다면, 이제 그 설명은 <b>프로젝트 지침</b>에 한 번만 적어 두면 됩니다.<br />칸은 <b>세 개</b>, 걸리는 시간은 <b>30초</b>입니다.</p>
+    <ul class="chips">
+      <li>지침 3칸</li>
+      <li>템플릿 3종</li>
+      <li>복사해서 붙여넣기</li>
+    </ul>
+    <a class="langswitch" href="claude-projects-en.html">🌐 English version</a>
+  </div>
+
+  <section id="why">
+    <div class="sechead">
+      <span class="secnum">01</span>
+      <div><h2>왜 매번 처음부터였나</h2><p>클로드의 채팅은 대화 하나하나가 따로 시작됩니다.</p></div>
+    </div>
+    <div class="compare">
+      <div class="cp before"><div class="t">BEFORE</div>
+        <p>새 채팅을 열 때마다 <b>“말투는 짧게, 결론부터, 이모지 빼고”</b>를 다시 붙여 넣습니다. 3번째 채팅쯤이면 설명이 조금씩 달라지고, 답도 조금씩 달라집니다.</p></div>
+      <div class="cp"><div class="t">AFTER</div>
+        <p>같은 <b>프로젝트</b> 안에서 대화를 시작하면, 프로젝트 지침이 <b>모든 대화에 먼저 적용</b>됩니다. 주제 한 줄만 던지면 됩니다.</p></div>
+    </div>
+    <p class="note">지침은 그 프로젝트 안의 대화에만 적용됩니다. 계정 전체에 깔고 싶으면 <b>설정 → 지침</b>에도 같은 내용을 넣어 두세요.</p>
+  </section>
+
+  <section id="setup">
+    <div class="sechead">
+      <span class="secnum">02</span>
+      <div><h2>세팅 3단계 (30초)</h2><p>한 번만 해 두면 다음부터는 주제만 던지면 됩니다.</p></div>
+    </div>
+    <div class="steps3">
+      <div class="st"><span class="n">1</span><div><h3>프로젝트 만들기</h3><p>왼쪽 사이드바 <code>Projects</code> → <code>+ 새 프로젝트</code>. 이름은 쓰임새로 정합니다. 예: <b>SNS 글쓰기</b>, <b>업무 보고</b>.</p></div></div>
+      <div class="st"><span class="n">2</span><div><h3>지침 칸 열기</h3><p>프로젝트 화면에서 <code>지침</code>(Instructions)을 엽니다. 파일을 올리는 ‘지식’ 칸과는 다른 칸입니다.</p></div></div>
+      <div class="st"><span class="n">3</span><div><h3>세 칸 채우고 저장</h3><p>아래 템플릿을 붙여 넣고 대괄호만 내 상황으로 바꾼 뒤 <code>지침 저장</code>. 그 프로젝트의 모든 대화에 적용됩니다.</p></div></div>
+    </div>
+  </section>
+
+  <section id="fields">
+    <div class="sechead">
+      <span class="secnum">03</span>
+      <div><h2>지침에 들어갈 세 칸</h2><p>이 세 개면 충분합니다. 더 넣으면 서로 부딪힙니다.</p></div>
+    </div>
+    <div class="fields">
+      <div class="fd">
+        <span class="k">FIELD 01</span>
+        <h3>내 역할 · 타깃</h3>
+        <p>내가 무엇을 하는 사람이고, 누가 읽을 글인지. 이 한 줄이 어휘와 예시를 정합니다.</p>
+        <span class="ex">예: 1인 사업자 · SNS 운영 / 타깃: 30대 직장인</span>
+      </div>
+      <div class="fd">
+        <span class="k">FIELD 02</span>
+        <h3>말투 · 금지 표현</h3>
+        <p>문장 길이, 존댓말 여부, 절대 쓰지 말아야 할 것. 금지어는 콕 집어 적어야 지켜집니다.</p>
+        <span class="ex">예: 짧은 반말 · 이모지 금지 · 추임새 금지 · 과장 금지</span>
+      </div>
+      <div class="fd">
+        <span class="k">FIELD 03</span>
+        <h3>고정 출력 형식</h3>
+        <p>답의 순서와 줄 수, 표의 열 개수. 형식을 못 박으면 매번 같은 모양으로 나옵니다.</p>
+        <span class="ex">예: 3줄 요약 → 표 → 다음 액션 (12줄 이내)</span>
+      </div>
+    </div>
+    <p class="note">모르는 값은 지어내지 말고 <b>“미확인”</b>으로 적으라고 한 줄 넣어 두세요. 이 한 줄이 환각을 가장 많이 줄입니다.</p>
+  </section>
+
+  <section id="packs">
+    <div class="sechead">
+      <span class="secnum">04</span>
+      <div><h2>지침 템플릿 3종 (원문)</h2><p>오른쪽 위 <b>복사</b>를 누르고, 대괄호 안만 내 상황으로 바꾸세요.</p></div>
+    </div>
+
+    <article class="pcard" id="t1">
+      <div class="ptop">
+        <span class="pnum">01</span>
+        <div class="ptitle"><h3>업무 보고용</h3><p>보고·요약·진행 공유</p></div>
+        <button class="copy" type="button" data-copy-target="#t1-body" aria-label="업무 보고용 지침 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">복사</span></button>
+      </div>
+      <div class="pbody" id="t1-body">[역할]
+나는 [업종/직무]를 하는 1인 사업자다. 너는 내 업무 보조다.
+보고 대상은 [대표/팀/거래처]이고, 읽는 사람은 상황을 모른 채 이 글만 본다.
+
+[말투]
+- 결론 먼저, 근거는 그다음. 한 문장은 20자 안팎으로 끊는다.
+- 존댓말. 감탄사·이모지·느낌표 금지.
+- 모르는 값은 지어내지 말고 "미확인"으로 적는다.
+
+[출력 형식]
+1) 한 줄 결론
+2) 근거 3개 — 각 한 줄
+3) 다음 액션 — 담당과 기한
+4) 확인이 필요한 항목 — 없으면 "없음"
+표는 4열 고정. 전체 12줄을 넘기지 않는다.</div>
+    </article>
+
+    <article class="pcard" id="t2">
+      <div class="ptop">
+        <span class="pnum">02</span>
+        <div class="ptitle"><h3>SNS 글쓰기용</h3><p>릴스 캡션·카드뉴스·공지</p></div>
+        <button class="copy" type="button" data-copy-target="#t2-body" aria-label="SNS 글쓰기용 지침 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">복사</span></button>
+      </div>
+      <div class="pbody" id="t2-body">[역할]
+나는 [업종]을 하는 1인 사업자다. 너는 내 계정의 카피라이터다.
+독자는 [타깃]이고, 이 글은 [릴스 캡션/카드뉴스/공지]로 나간다.
+
+[말투]
+- 반말. 한 줄에 한 생각, 문장은 30자 안쪽.
+- 인사말·이모지·해시태그 금지.
+- 형용사 대신 숫자와 사실. 과장·최상급 금지.
+
+[출력 형식]
+1) 훅 1줄
+2) 본문 3줄 — 각 줄 40자 이내
+3) CTA 1줄
+마지막에 대체 훅 2개를 더 제안한다. 전체 6줄을 넘기지 않는다.</div>
+    </article>
+
+    <article class="pcard" id="t3">
+      <div class="ptop">
+        <span class="pnum">03</span>
+        <div class="ptitle"><h3>고객 응대용</h3><p>문의 답장·주문 안내·일정 조율</p></div>
+        <button class="copy" type="button" data-copy-target="#t3-body" aria-label="고객 응대용 지침 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">복사</span></button>
+      </div>
+      <div class="pbody" id="t3-body">[역할]
+나는 [업종] 가게를 운영한다. 너는 내 응대 담당이다.
+고객 문의에 보낼 답장을 쓴다. 상대는 [신규 고객/단골/도매처]다.
+
+[말투]
+- 정중한 존댓말. 문장은 짧게, 한 문단에 두 문장까지.
+- 이모지 금지. 변명·과장 금지.
+- 확인되지 않은 일정·금액은 약속하지 않는다.
+
+[출력 형식]
+1) 첫 문장 — 문의 요약 + 감사 또는 사과 한 줄
+2) 본문 — 가능/불가능을 먼저, 이유는 한 줄
+3) 다음 단계 — 고객이 할 일, 우리가 할 일 (기한 포함)
+전체 5문장 이내. 보상·환불은 내가 요청하기 전에는 제안하지 않는다.</div>
+    </article>
+
+    <p class="note">세 템플릿을 한 프로젝트에 다 넣지 마세요. <b>쓰임새별로 프로젝트를 따로</b> 만들고 하나씩 넣는 편이 훨씬 안정적입니다.</p>
+  </section>
+
+  <section id="caveat">
+    <div class="sechead">
+      <span class="secnum">05</span>
+      <div><h2>쓰기 전에 알아 둘 것</h2><p>지침을 오래 쓰는 사람들이 지키는 선입니다.</p></div>
+    </div>
+    <ul class="mini">
+      <li><b>지침은 그 프로젝트 안에서만</b> — 다른 프로젝트·새 채팅에는 적용되지 않습니다. 계정 전체는 <b>설정 → 지침</b>에 따로.</li>
+      <li><b>프로젝트 개수는 플랜을 따릅니다</b> — 플랜에 따라 만들 수 있는 프로젝트 수에 한도가 있습니다. 지금 쓰는 것부터 정리하세요.</li>
+      <li><b>회사 기밀·개인정보는 빼고</b> — 고객 이름·연락처·계약 금액은 예시에서도 가립니다. 지침은 대화마다 함께 전송됩니다.</li>
+      <li><b>톤은 예시 한 줄로 고정</b> — 잘 나온 답장 하나를 “이 말투로”라고 붙여 두면 흔들림이 크게 줄어듭니다.</li>
+      <li><b>3일 써 보고 줄이기</b> — 안 쓰게 되는 칸은 과감히 지우세요. 세 칸이 여섯 칸보다 잘 지켜집니다.</li>
+    </ul>
+  </section>
+
+<footer class="footer">
+  <div class="fbrand"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 2.4v5.2M12 16.4v5.2M2.4 12h5.2M16.4 12h5.2M5.2 5.2l3.7 3.7M15.1 15.1l3.7 3.7M18.8 5.2l-3.7 3.7M8.9 15.1l-3.7 3.7"/></g></svg><span>@ai_biseo_kr</span></div>
+  <p>AI·자동화로 혼자 서비스 만들고 운영하는 과정을<br />도식과 프롬프트로 정리해 올립니다.<br />다음 편도 놓치지 않게 팔로우해 두세요.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="index.html">자료 모음 보기</a>
+    <button class="btn btn-ghost" type="button" data-share="https://ghd061500-hue.github.io/ai-biseo-guide/claude-projects.html"><span class="copy-label">공유하기</span></button>
+  </div>
+  <p class="disclaimer">이 자료는 정보 제공 목적의 일반 안내이며, 결과를 보장하지 않습니다.<br />금액·계약·법률 판단은 원문과 전문가 안내를 함께 확인해 주세요.</p>
+  <div class="footlinks">
+    <a href="https://www.instagram.com/ai_biseo_kr/" target="_blank" rel="noopener">인스타그램</a>
+    <a href="claude-projects-en.html">English version</a>
+    <a href="workflows-7.html">6탄 워크플로우 7</a>
+  </div>
+</footer>
+
+</main>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Claude Projects in 30 seconds — 3 instruction templates | @ai_biseo_kr</title>
+<meta name="description" content="Fill three fields in Project instructions — role & audience, voice & bans, fixed output format — and every chat in that project comes out in your voice. Three ready-to-paste templates plus the 3-step setup." />
+<meta name="theme-color" content="#FBF8F1" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="@ai_biseo_kr" />
+<meta property="og:title" content="Claude Projects in 30 seconds — 3 instruction templates" />
+<meta property="og:description" content="Stop re-explaining your style. Three fields in Project instructions, three templates to paste." />
+<meta property="og:url" content="https://ghd061500-hue.github.io/ai-biseo-guide/claude-projects-en.html" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/style.css" />
+<style>
+  .pbody { white-space:pre-wrap; }
+  .fields { display:grid; gap:10px; margin:14px 0 0; }
+  .fields .fd { border:1px solid var(--border); background:var(--white); border-radius:14px; padding:14px 16px; }
+  .fields .fd .k { font-family:var(--mono, ui-monospace, monospace); font-size:11.5px; font-weight:800;
+    letter-spacing:.14em; color:var(--orange-deep); }
+  .fields .fd h3 { margin:4px 0 5px; font-size:15.5px; }
+  .fields .fd p { margin:0; font-size:13px; color:var(--ink-soft); line-height:1.65; }
+  .fields .fd .ex { display:block; margin-top:8px; font-size:12.5px; color:var(--gray); line-height:1.6; }
+  .compare { display:grid; gap:10px; margin:14px 0 0; }
+  .compare .cp { border:1px solid var(--border); background:var(--white); border-radius:14px; padding:14px 16px; }
+  .compare .cp .t { font-size:11.5px; font-weight:800; letter-spacing:.14em; color:var(--orange-deep); }
+  .compare .cp.before .t { color:#B4452A; }
+  .compare .cp p { margin:6px 0 0; font-size:13px; color:var(--ink-soft); line-height:1.7; }
+  .compare .cp b { color:var(--ink); }
+  .langswitch { display:inline-flex; align-items:center; gap:6px; margin-top:10px; font-size:12.5px; font-weight:800;
+    color:var(--orange-deep); text-decoration:none; border:1px solid var(--orange-pale); background:var(--orange-pale2);
+    border-radius:999px; padding:6px 12px; }
+  .steps3 { display:grid; gap:10px; margin:14px 0 0; }
+  .steps3 .st { display:grid; grid-template-columns:36px 1fr; gap:12px; border:1px solid var(--border);
+    background:var(--white); border-radius:14px; padding:14px 16px; }
+  .steps3 .st .n { width:28px; height:28px; border-radius:50%; background:var(--ink); color:#fff; font-size:13px;
+    font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .steps3 .st h3 { margin:0 0 4px; font-size:15px; }
+  .steps3 .st p { margin:0; font-size:13px; color:var(--ink-soft); line-height:1.7; }
+  .steps3 .st code { font-size:12.5px; background:#F3F0E8; border-radius:6px; padding:2px 6px; }
+  .note { margin:14px 0 0; font-size:12.5px; color:var(--ink-soft); line-height:1.7; background:#F7F4EC;
+    border-left:3px solid var(--orange-pale); padding:10px 12px; border-radius:0 10px 10px 0; }
+  .mini { margin:10px 0 0; padding-left:18px; font-size:13px; color:var(--ink-soft); line-height:1.7; }
+  .mini li { margin-bottom:4px; }
+</style>
+</head>
+<body data-storage-key="aibiseo:claudeprojects-en:v1">
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brandrow"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 2.4v5.2M12 16.4v5.2M2.4 12h5.2M16.4 12h5.2M5.2 5.2l3.7 3.7M15.1 15.1l3.7 3.7M18.8 5.2l-3.7 3.7M8.9 15.1l-3.7 3.7"/></g></svg><span>@ai_biseo_kr</span><span class="dot">·</span><span class="series">EP7 · Claude Projects</span></div>
+    <div class="progressmeta"><span><b>3</b> templates</span><span>30-sec setup</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="eyebrow"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 2.4v5.2M12 16.4v5.2M2.4 12h5.2M16.4 12h5.2M5.2 5.2l3.7 3.7M15.1 15.1l3.7 3.7M18.8 5.2l-3.7 3.7M8.9 15.1l-3.7 3.7"/></g></svg>7TH · CLAUDE PROJECTS</span>
+    <h1>Stop re-explaining<br /><em>your style to Claude</em></h1>
+    <p class="lead">If you paste a style note before every prompt, that note now belongs in <b>Project instructions</b> — written once.<br />Three fields. About <b>30 seconds</b>.</p>
+    <ul class="chips">
+      <li>3 fields</li>
+      <li>3 templates</li>
+      <li>copy &amp; paste</li>
+    </ul>
+    <a class="langswitch" href="claude-projects.html">🇰🇷 한국어 버전</a>
+  </div>
+
+  <section id="why">
+    <div class="sechead">
+      <span class="secnum">01</span>
+      <div><h2>Why it kept resetting</h2><p>Each Claude chat starts on its own.</p></div>
+    </div>
+    <div class="compare">
+      <div class="cp before"><div class="t">BEFORE</div>
+        <p>Every new chat, you paste <b>“short sentences, answer first, no emoji”</b> again. By the third chat the note has drifted, and so has the answer.</p></div>
+      <div class="cp"><div class="t">AFTER</div>
+        <p>Start the chat inside the same <b>project</b> and the project instructions apply to <b>every chat first</b>. You type one line of topic.</p></div>
+    </div>
+    <p class="note">Project instructions apply inside that project only. Want it everywhere? Put the same text in <b>Settings → Instructions</b> as well.</p>
+  </section>
+
+  <section id="setup">
+    <div class="sechead">
+      <span class="secnum">02</span>
+      <div><h2>The 3-step setup</h2><p>Do it once; after that you only type the topic.</p></div>
+    </div>
+    <div class="steps3">
+      <div class="st"><span class="n">1</span><div><h3>Create a project</h3><p>Left sidebar → <code>Projects</code> → <code>+ New Project</code>. Name it for the job: <b>Social posts</b>, <b>Work reports</b>.</p></div></div>
+      <div class="st"><span class="n">2</span><div><h3>Open Instructions</h3><p>On the project screen, open <code>Instructions</code>. It is not the same box as project knowledge (files).</p></div></div>
+      <div class="st"><span class="n">3</span><div><h3>Fill three fields, save</h3><p>Paste a template below, replace the brackets with your details, hit <code>Save instructions</code>. Every chat in that project now follows it.</p></div></div>
+    </div>
+  </section>
+
+  <section id="fields">
+    <div class="sechead">
+      <span class="secnum">03</span>
+      <div><h2>The three fields</h2><p>These three are enough. More than this and the rules fight each other.</p></div>
+    </div>
+    <div class="fields">
+      <div class="fd">
+        <span class="k">FIELD 01</span>
+        <h3>Role &amp; audience</h3>
+        <p>What you do and who reads the output. This one line sets the vocabulary and the examples.</p>
+        <span class="ex">e.g. Solo business owner · social media / readers: office workers in their 30s</span>
+      </div>
+      <div class="fd">
+        <span class="k">FIELD 02</span>
+        <h3>Voice &amp; banned words</h3>
+        <p>Sentence length, formal or casual, and what must never appear. Name the bans explicitly.</p>
+        <span class="ex">e.g. short sentences · no emoji · no filler openers · no hype</span>
+      </div>
+      <div class="fd">
+        <span class="k">FIELD 03</span>
+        <h3>Fixed output format</h3>
+        <p>Order, line count, number of table columns. Lock the shape and you get the same shape every time.</p>
+        <span class="ex">e.g. 3-line summary → table → next action (12 lines max)</span>
+      </div>
+    </div>
+    <p class="note">Add one line: if a value is unknown, write <b>“not stated”</b> instead of guessing. That single rule cuts hallucinated numbers the most.</p>
+  </section>
+
+  <section id="packs">
+    <div class="sechead">
+      <span class="secnum">04</span>
+      <div><h2>Three templates (raw text)</h2><p>Tap <b>Copy</b> and change only what is inside the brackets.</p></div>
+    </div>
+
+    <article class="pcard" id="t1">
+      <div class="ptop">
+        <span class="pnum">01</span>
+        <div class="ptitle"><h3>Work reports</h3><p>status updates, summaries</p></div>
+        <button class="copy" type="button" data-copy-target="#t1-body" aria-label="Copy work-report instructions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">Copy</span></button>
+      </div>
+      <div class="pbody" id="t1-body">[ROLE]
+I run a small [industry] business. You are my reporting assistant.
+The reader is [my manager / team / client] and sees only this text, with no context.
+
+[VOICE]
+- Conclusion first, then evidence. Keep sentences under 15 words.
+- No emoji, no exclamation marks, no filler openers.
+- Never invent a number. If a value is missing, write "not stated".
+
+[FORMAT]
+1) One-line conclusion
+2) Three supporting points — one line each
+3) Next actions — owner and due date
+4) Open questions — or "none"
+Table fixed at 4 columns. Never exceed 12 lines in total.</div>
+    </article>
+
+    <article class="pcard" id="t2">
+      <div class="ptop">
+        <span class="pnum">02</span>
+        <div class="ptitle"><h3>Social posts</h3><p>captions, carousels, notices</p></div>
+        <button class="copy" type="button" data-copy-target="#t2-body" aria-label="Copy social-post instructions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">Copy</span></button>
+      </div>
+      <div class="pbody" id="t2-body">[ROLE]
+I run a small [industry] business. You write for my account.
+The reader is [audience] and this goes out as a [caption / carousel / notice].
+
+[VOICE]
+- Casual, direct. One idea per line, max 20 words.
+- No greetings, no emoji, no hashtags.
+- Numbers and facts instead of adjectives. No hype, no superlatives.
+
+[FORMAT]
+1) Hook — 1 line
+2) Body — 3 lines, max 25 words each
+3) CTA — 1 line
+Then offer 2 alternative hooks. Never exceed 6 lines in total.</div>
+    </article>
+
+    <article class="pcard" id="t3">
+      <div class="ptop">
+        <span class="pnum">03</span>
+        <div class="ptitle"><h3>Customer replies</h3><p>enquiries, orders, scheduling</p></div>
+        <button class="copy" type="button" data-copy-target="#t3-body" aria-label="Copy customer-reply instructions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">Copy</span></button>
+      </div>
+      <div class="pbody" id="t3-body">[ROLE]
+I run a [industry] shop. You write my customer replies.
+The customer is [new / returning / wholesale] and has asked about [topic].
+
+[VOICE]
+- Polite and plain. Short sentences, two per paragraph at most.
+- No emoji. No excuses, no overselling.
+- Never promise a date or amount that is not confirmed.
+
+[FORMAT]
+1) Opening — restate the question plus one line of thanks or apology
+2) Body — answer yes or no first, then one line of reason
+3) Next step — what the customer does, what we do, with dates
+Five sentences max. Do not offer refunds or compensation unless I ask.</div>
+    </article>
+
+    <p class="note">Do not put all three in one project. Make <b>one project per job</b> and paste one template into each — far more stable.</p>
+  </section>
+
+  <section id="caveat">
+    <div class="sechead">
+      <span class="secnum">05</span>
+      <div><h2>Before you rely on it</h2><p>What people who keep using Project instructions get right.</p></div>
+    </div>
+    <ul class="mini">
+      <li><b>It stays inside the project</b> — other projects and new chats outside it are unaffected. For account-wide, add the same text in <b>Settings → Instructions</b>.</li>
+      <li><b>Project count depends on your plan</b> — every plan has a limit on how many projects you can create. Clean up before adding more.</li>
+      <li><b>Keep secrets out</b> — customer names, phone numbers and contract amounts should be masked even in examples; instructions travel with every message.</li>
+      <li><b>Pin the tone with one example</b> — paste one reply you liked with “write like this” and drift drops sharply.</li>
+      <li><b>Trim after three days</b> — delete fields you stopped using. Three fields are obeyed better than six.</li>
+    </ul>
+  </section>
+
+<footer class="footer">
+  <div class="fbrand"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 2.4v5.2M12 16.4v5.2M2.4 12h5.2M16.4 12h5.2M5.2 5.2l3.7 3.7M15.1 15.1l3.7 3.7M18.8 5.2l-3.7 3.7M8.9 15.1l-3.7 3.7"/></g></svg><span>@ai_biseo_kr</span></div>
+  <p>Building and running small services with AI,<br />documented as diagrams and prompts.<br />Follow for the next one.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="index.html">All resources</a>
+    <button class="btn btn-ghost" type="button" data-share="https://ghd061500-hue.github.io/ai-biseo-guide/claude-projects-en.html"><span class="copy-label">Share</span></button>
+  </div>
+  <p class="disclaimer">This is general information, not a guarantee of results.<br />Check amounts, contracts and legal points against the original documents.</p>
+  <div class="footlinks">
+    <a href="https://www.instagram.com/ai_biseo_kr/" target="_blank" rel="noopener">Instagram</a>
+    <a href="claude-projects.html">한국어 버전</a>
+    <a href="workflows-7-en.html">EP6 · 7 workflows</a>
+  </div>
+</footer>
+
+</main>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
