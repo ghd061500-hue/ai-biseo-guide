@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>자료 받는 순서 · @ai_biseo_kr</title>
+<meta name="description" content="댓글 한 줄이면 AI·자동화 자료가 DM으로 갑니다. @ai_biseo_kr 팔로우 → 원하는 릴스에 아무 댓글 → DM 확인. 한국어/영문 선택." />
+<meta name="theme-color" content="#FBF8F1" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="@ai_biseo_kr" />
+<meta property="og:title" content="자료 받는 순서 · @ai_biseo_kr" />
+<meta property="og:description" content="팔로우 → 원하는 릴스에 아무 댓글 → DM 확인. 세 단계면 AI·자동화 자료가 DM으로 도착합니다." />
+<meta property="og:url" content="https://ghd061500-hue.github.io/ai-biseo-guide/start.html" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/style.css" />
+<style>
+  .brandrow { justify-content: space-between; }
+  .brandrow .brandtxt { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .brandrow .brandtxt span.acc { white-space: nowrap; }
+
+  /* 언어 토글 */
+  .langsw { display: inline-flex; flex: none; padding: 2px; border: 1px solid var(--border); background: var(--white); border-radius: 999px; }
+  .langsw button {
+    border: 0; background: none; font: inherit; font-size: 11.5px; font-weight: 800; letter-spacing: 0;
+    color: var(--gray); padding: 4px 9px; border-radius: 999px; cursor: pointer; line-height: 1.2;
+  }
+  .langsw button[aria-pressed="true"] { background: var(--orange-pale2); color: var(--orange-deep); box-shadow: inset 0 0 0 1px var(--orange-pale); }
+
+  [hidden] { display: none !important; }
+
+  .steps { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .steps li { border: 1px solid var(--border); background: var(--white); border-radius: 16px; padding: 16px 18px; display: grid; grid-template-columns: 34px 1fr; gap: 13px; align-items: start; }
+  .steps .n { width: 34px; height: 34px; border-radius: 999px; background: var(--orange-pale2); border: 1px solid var(--orange-pale); color: var(--orange-deep); font-weight: 900; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+  .steps h3 { margin: 1px 0 5px; font-size: 16.5px; letter-spacing: -0.02em; }
+  .steps p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--ink-soft); }
+  .steps p b { color: var(--ink); }
+  .steps .inbtn { display: inline-flex; align-items: center; gap: 5px; margin-top: 10px; font-size: 13px; font-weight: 800; color: var(--orange-deep); background: var(--orange-pale2); border: 1px solid var(--orange-pale); border-radius: 999px; padding: 6px 12px; text-decoration: none; }
+
+  .reelrow { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .reelrow a { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-decoration: none; border: 1px solid var(--border); background: var(--white); border-radius: 14px; padding: 13px 15px; color: var(--ink); }
+  .reelrow a:active { background: var(--orange-pale2); }
+  .reelrow .t { min-width: 0; }
+  .reelrow .t strong { display: block; font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em; }
+  .reelrow .t span { display: block; font-size: 12.5px; font-weight: 700; color: var(--gray); margin-top: 3px; }
+  .reelrow .go { flex: none; color: var(--orange-deep); font-weight: 900; font-size: 15px; }
+
+  .note { margin: 12px 0 0; font-size: 12.5px; font-weight: 700; color: var(--gray); line-height: 1.65; }
+  .fcard { border: 1px solid var(--border); background: var(--white); border-radius: 16px; padding: 17px 18px; }
+  .fcard h2 { margin: 0 0 8px; font-size: 16px; letter-spacing: -0.02em; }
+  .fcard p { margin: 0 0 9px; font-size: 13.5px; line-height: 1.75; color: var(--ink-soft); }
+  .fcard p:last-child { margin-bottom: 0; }
+  .fcard b { color: var(--ink); }
+
+  .cta { display: flex; flex-wrap: wrap; gap: 9px; margin: 26px 0 4px; }
+  .cta .btn { flex: 1 1 auto; justify-content: center; text-align: center; }
+  .fine { margin: 16px 0 0; font-size: 12px; color: var(--gray-light); line-height: 1.7; text-align: center; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brandrow">
+      <div class="brandtxt">
+        <svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 2.4v5.2M12 16.4v5.2M2.4 12h5.2M16.4 12h5.2M5.2 5.2l3.7 3.7M15.1 15.1l3.7 3.7M18.8 5.2l-3.7 3.7M8.9 15.1l-3.7 3.7"/></g></svg>
+        <span class="acc">@ai_biseo_kr</span>
+        <span class="dot">·</span>
+        <span class="series" id="bar-series">자료 받는 순서</span>
+      </div>
+      <div class="langsw" role="group" aria-label="Language">
+        <button type="button" data-lang-btn="ko" aria-pressed="true">한국어</button>
+        <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+    <div class="progressmeta"><span><b>3</b><span id="bar-steps">단계</span></span><span id="bar-dm">DM 자동 발송</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ================= 한국어 ================= -->
+  <div id="lang-ko">
+
+    <div class="hero">
+      <span class="eyebrow"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 2.4v5.2M12 16.4v5.2M2.4 12h5.2M16.4 12h5.2M5.2 5.2l3.7 3.7M15.1 15.1l3.7 3.7M18.8 5.2l-3.7 3.7M8.9 15.1l-3.7 3.7"/></g></svg>HOW TO GET</span>
+      <h1>자료는 <em>댓글 한 줄</em>이면<br />DM으로 갑니다</h1>
+      <p class="lead">이 페이지에서는 자료를 열지 않습니다. <b>@ai_biseo_kr</b> 릴스에 댓글을 남기면, 그 편의 AI·자동화 자료를 DM으로 보내드립니다. 세 단계, 30초면 끝납니다.</p>
+      <ul class="chips">
+        <li>팔로우 → 댓글 → DM</li>
+        <li>1탄 ~ 6탄</li>
+        <li>한국어 · English</li>
+      </ul>
+    </div>
+
+    <section id="how">
+      <div class="sechead">
+        <span class="secnum">01</span>
+        <div><h2>받는 순서</h2><p>순서대로 하면 자동으로 발송됩니다. 따로 말씀하지 않으셔도 됩니다.</p></div>
+      </div>
+      <ol class="steps">
+        <li>
+          <div class="n">1</div>
+          <div>
+            <h3>@ai_biseo_kr 팔로우</h3>
+            <p>자료는 <b>팔로우한 분께만</b> 발송됩니다. 프로필에서 팔로우 버튼 한 번만 눌러 주세요.</p>
+            <a class="inbtn" href="https://www.instagram.com/ai_biseo_kr/">프로필 열어 팔로우 →</a>
+          </div>
+        </li>
+        <li>
+          <div class="n">2</div>
+          <div>
+            <h3>받고 싶은 릴스에 아무 댓글이나</h3>
+            <p>키워드를 외울 필요 없습니다. <b>“자료”, “프롬프트”, 이모지</b> — 어떤 댓글이든 자동으로 걸립니다. 아래 목록에서 원하는 편을 골라 댓글을 남겨 주세요.</p>
+          </div>
+        </li>
+        <li>
+          <div class="n">3</div>
+          <div>
+            <h3>DM함 확인</h3>
+            <p>댓글을 남기면 <b>1분 안에 DM이 도착</b>합니다. 4~6탄은 DM에서 <b>한국어 / English</b> 중 하나를 고르면 바로 받으실 수 있습니다.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="reels">
+      <div class="sechead">
+        <span class="secnum">02</span>
+        <div><h2>받고 싶은 편 고르기</h2><p>편을 누르면 그 릴스로 이동합니다. 댓글 한 줄 남기고 돌아오시면 됩니다.</p></div>
+      </div>
+      <ul class="reelrow">
+        <li>
+          <a href="https://www.instagram.com/reel/DhCjo5NMSQu/">
+            <span class="t"><strong>6탄 · 아침 9시 전, AI 자동화 7가지</strong><span>받은편지함 정리 · 하루 브리핑 · 회의 액션 · 견적 체크 · 주간 보고</span></span>
+            <span class="go">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/reel/DhCTGktMQK0/">
+            <span class="t"><strong>5탄 · AI 비서 세팅 팩</strong><span>카톡·견적·메일 붙여넣으면 표와 답장 — 시스템 프롬프트 5종 + 세팅 3단계</span></span>
+            <span class="go">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/reel/DhCGN1JseKm/">
+            <span class="t"><strong>4탄 · AI 답변이 늘 뻔한 이유</strong><span>역할·금지어·형식·예시 네 가지만 잠그면 끝 — 템플릿 4종</span></span>
+            <span class="go">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/reel/DhB_maXsX8V/">
+            <span class="t"><strong>3탄 · 코딩 없이 5분, 브랜드 웹 5가지</strong><span>AI 한 줄로 만드는 브랜드 웹 — 프롬프트 5개 + 3단계 세팅</span></span>
+            <span class="go">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/reel/Dg_32o3sRlr/">
+            <span class="t"><strong>2탄 · 내 말투, AI에게 그대로 학습시키는 법</strong><span>3단계 공식 + 말투 추출 프롬프트 4개 + 금지 표현 25개</span></span>
+            <span class="go">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/reel/Dg_uyYMMD8f/">
+            <span class="t"><strong>1탄 · 실전 프롬프트 15선 + 치트키 3가지</strong><span>보고서 · 회의록 · 이메일 · 상세페이지 · 릴스 대본 · 엑셀 수식</span></span>
+            <span class="go">→</span>
+          </a>
+        </li>
+      </ul>
+      <p class="note">1탄부터 차례로 받으셔도 되고, 지금 필요한 편만 받으셔도 됩니다. 편마다 자료가 다릅니다.</p>
+    </section>
+
+    <section>
+      <div class="fcard">
+        <h2>자주 묻는 것</h2>
+        <p><b>DM이 안 와요.</b> ① 팔로우가 되어 있는지 ② 댓글이 실제로 등록됐는지 ③ 메시지 요청함(숨겨진 요청)에 들어가 있는지 확인해 주세요. 세 가지가 맞으면 대부분 1분 안에 도착합니다.</p>
+        <p><b>자료를 그냥 열 수는 없나요.</b> 이 페이지에는 자료를 두지 않았습니다. 받는 창구를 한 곳으로 모아 두어서, 새 자료가 나와도 같은 방법으로 받으실 수 있습니다.</p>
+        <p><b>어떤 댓글이든 되나요.</b> 네. 1~6탄 모두 아무 댓글이나 걸립니다. “받아요” 한 마디, 이모지 하나도 괜찮습니다.</p>
+      </div>
+    </section>
+
+    <div class="cta">
+      <a class="btn btn-primary" href="https://www.instagram.com/ai_biseo_kr/">@ai_biseo_kr 열기</a>
+      <a class="btn btn-ghost" href="https://www.youtube.com/@hong_s_s">유튜브 Dodori →</a>
+    </div>
+    <p class="fine">AI · 자동화 · 수익화 툴 활용법을 매일 한 편씩 올립니다.</p>
+
+  </div>
+
+  <!-- ================= English ================= -->
+  <div id="lang-en" lang="en" hidden>
+
+    <div class="hero">
+      <span class="eyebrow"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 2.4v5.2M12 16.4v5.2M2.4 12h5.2M16.4 12h5.2M5.2 5.2l3.7 3.7M15.1 15.1l3.7 3.7M18.8 5.2l-3.7 3.7M8.9 15.1l-3.7 3.7"/></g></svg>HOW TO GET</span>
+      <h1>One comment.<br />The pack lands <em>in your DMs</em></h1>
+      <p class="lead">Nothing opens on this page. Comment on any <b>@ai_biseo_kr</b> reel and that episode's AI &amp; automation pack is sent to your Instagram DMs. Three steps, about 30 seconds.</p>
+      <ul class="chips">
+        <li>Follow → Comment → DM</li>
+        <li>Episodes 1–6</li>
+        <li>English · 한국어</li>
+      </ul>
+    </div>
+
+    <section id="how-en">
+      <div class="sechead">
+        <span class="secnum">01</span>
+        <div><h2>How to get it</h2><p>Do these three things and the DM is sent automatically. No need to ask.</p></div>
+      </div>
+      <ol class="steps">
+        <li>
+          <div class="n">1</div>
+          <div>
+            <h3>Follow @ai_biseo_kr</h3>
+            <p>Packs go <b>to followers only</b>. One tap on the follow button on the profile is enough.</p>
+            <a class="inbtn" href="https://www.instagram.com/ai_biseo_kr/">Open profile →</a>
+          </div>
+        </li>
+        <li>
+          <div class="n">2</div>
+          <div>
+            <h3>Comment anything on the reel you want</h3>
+            <p>No keyword to remember. <b>“pack”, “prompt”, or just an emoji</b> — any comment triggers it. Pick an episode below and leave a comment.</p>
+          </div>
+        </li>
+        <li>
+          <div class="n">3</div>
+          <div>
+            <h3>Check your DMs</h3>
+            <p>The DM usually arrives <b>within a minute</b>. For episodes 4–6, pick <b>English or 한국어</b> in the DM and the pack is delivered right away.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="reels-en">
+      <div class="sechead">
+        <span class="secnum">02</span>
+        <div><h2>Pick an episode</h2><p>Tap one to open the reel, leave a comment, then come back.</p></div>
+      </div>
+      <ul class="reelrow">
+        <li>
+          <a href="https://www.instagram.com/reel/DhCjo5NMSQu/">
+            <span class="t"><strong>EP6 · 7 AI automations before 9am</strong><span>Inbox triage · daily brief · meeting actions · quote check · weekly report</span></span>
+            <span class="go">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/reel/DhCTGktMQK0/">
+            <span class="t"><strong>EP5 · The AI assistant setup pack</strong><span>Paste a chat or a quote, get a table and a reply — 5 system prompts + 3-step setup</span></span>
+            <span class="go">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/reel/DhCGN1JseKm/">
+            <span class="t"><strong>EP4 · Why AI answers all sound the same</strong><span>Lock four things — role, banned words, format, examples — plus 4 templates</span></span>
+            <span class="go">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/reel/DhB_maXsX8V/">
+            <span class="t"><strong>EP3 · 5 brand sites in 5 minutes, no code</strong><span>5 prompts + 3-step setup built with a single AI line</span></span>
+            <span class="go">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/reel/Dg_32o3sRlr/">
+            <span class="t"><strong>EP2 · Teach AI to write in your voice</strong><span>3-step formula + 4 voice-extraction prompts + 25 phrases to ban</span></span>
+            <span class="go">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/reel/Dg_uyYMMD8f/">
+            <span class="t"><strong>EP1 · 15 working prompts + 3 cheat keys</strong><span>Reports · meeting notes · email · product page · reel script · spreadsheet formulas</span></span>
+            <span class="go">→</span>
+          </a>
+        </li>
+      </ul>
+      <p class="note">Take them in order from EP1, or just the one you need now. Each episode comes with a different pack.</p>
+    </section>
+
+    <section>
+      <div class="fcard">
+        <h2>Common questions</h2>
+        <p><b>No DM yet?</b> Check that ① you are following, ② your comment actually posted, and ③ the message request folder. When all three are in place, it usually arrives within a minute.</p>
+        <p><b>Can I just open the pack here?</b> The packs are not posted on this page. Keeping one place for delivery means new packs reach you the same way.</p>
+        <p><b>Does any comment work?</b> Yes, on all six episodes. One word or a single emoji is enough.</p>
+      </div>
+    </section>
+
+    <div class="cta">
+      <a class="btn btn-primary" href="https://www.instagram.com/ai_biseo_kr/">Open @ai_biseo_kr</a>
+      <a class="btn btn-ghost" href="https://www.youtube.com/@hong_s_s">YouTube Dodori →</a>
+    </div>
+    <p class="fine">New AI · automation · monetization tips every day.</p>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap"><p>© @ai_biseo_kr · AI 자동화 &amp; 프롬프트</p></div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var KEY = "aibiseo:start:lang";
+  var ko = document.getElementById("lang-ko");
+  var en = document.getElementById("lang-en");
+  var btns = Array.prototype.slice.call(document.querySelectorAll("[data-lang-btn]"));
+  var titles = { ko: "자료 받는 순서 · @ai_biseo_kr", en: "How to get the packs · @ai_biseo_kr" };
+  var barSeries = document.getElementById("bar-series");
+  var barSteps = document.getElementById("bar-steps");
+  var barDm = document.getElementById("bar-dm");
+  var bar = {
+    ko: { series: "자료 받는 순서", steps: "단계", dm: "DM 자동 발송" },
+    en: { series: "how to get", steps: " steps", dm: "auto DM" }
+  };
+  if (!ko || !en) return;
+
+  function setLang(lang, save) {
+    if (lang !== "en") lang = "ko";
+    ko.hidden = lang !== "ko";
+    en.hidden = lang !== "en";
+    document.documentElement.lang = lang;
+    document.title = titles[lang];
+    if (barSeries) barSeries.textContent = bar[lang].series;
+    if (barSteps) barSteps.textContent = bar[lang].steps;
+    if (barDm) barDm.textContent = bar[lang].dm;
+    btns.forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang-btn") === lang ? "true" : "false");
+    });
+    if (save) { try { localStorage.setItem(KEY, lang); } catch (e) {} }
+  }
+
+  var initial = "ko";
+  try {
+    var q = (location.search.match(/[?&]lang=([a-zA-Z-]+)/) || [])[1];
+    var saved = localStorage.getItem(KEY);
+    initial = (q || saved || "ko").toLowerCase().indexOf("en") === 0 ? "en" : "ko";
+  } catch (e) { initial = "ko"; }
+  setLang(initial, false);
+
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () { setLang(b.getAttribute("data-lang-btn"), true); });
+  });
+})();
+</script>
+</body>
+</html>
