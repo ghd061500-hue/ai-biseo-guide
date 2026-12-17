@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>AI 답변이 늘 뻔한 이유 · 프롬프트 4단계 잠금 | @ai_biseo_kr</title>
+<meta name="description" content="AI 답변이 늘 똑같이 나오는 이유는 프롬프트에 기준이 없기 때문입니다. 역할·금지어·형식·예시 네 가지를 잠그는 4단계 프롬프트 템플릿과 복붙용 예시 3종." />
+<meta name="theme-color" content="#FBF8F1" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="@ai_biseo_kr" />
+<meta property="og:title" content="AI 답변이 늘 뻔한 이유 · 프롬프트 4단계 잠금 | @ai_biseo_kr" />
+<meta property="og:description" content="역할 · 금지어 · 형식 · 예시. 네 가지만 잠그면 AI 답변이 내 말투로 바뀝니다. 복붙용 템플릿 4종." />
+<meta property="og:url" content="https://ghd061500-hue.github.io/ai-biseo-guide/prompt-4steps.html" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/style.css" />
+<style>
+  .pbody { white-space:pre-wrap; }
+  .tagrow { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tagrow span { font-size:11.5px; font-weight:700; color:var(--orange-deep); background:var(--orange-pale2); border:1px solid var(--orange-pale); border-radius:999px; padding:4px 9px; }
+  .lockgrid { display:grid; gap:10px; margin:0 0 18px; }
+  .lockgrid .lk { border:1px solid var(--border); background:var(--white); border-radius:14px; padding:14px 16px; }
+  .lockgrid .lk .k { font-size:11.5px; font-weight:800; letter-spacing:.14em; color:var(--orange-deep); }
+  .lockgrid .lk h3 { margin:4px 0 4px; font-size:16px; }
+  .lockgrid .lk p { margin:0; font-size:13px; color:var(--ink-soft); line-height:1.65; }
+  .ba { display:grid; gap:10px; margin:12px 0 0; }
+  .ba .row { border-radius:14px; padding:13px 16px; border:1px solid var(--border); background:var(--white); }
+  .ba .row.bad { border-color:#E6C9C0; background:#FCF1ED; }
+  .ba .row.good { border-color:#C9DFC4; background:#F1F8EE; }
+  .ba .row b { display:block; font-size:11.5px; letter-spacing:.12em; margin-bottom:6px; }
+  .ba .row.bad b { color:#B4452A; }
+  .ba .row.good b { color:#3F7A33; }
+  .ba .row p { margin:0; font-size:14px; line-height:1.7; color:var(--ink); }
+  .mini { margin:10px 0 0; padding-left:18px; font-size:13px; color:var(--ink-soft); line-height:1.7; }
+  .mini li { margin-bottom:3px; }
+</style>
+</head>
+<body data-storage-key="aibiseo:prompt4:v1">
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brandrow"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 2.4v5.2M12 16.4v5.2M2.4 12h5.2M16.4 12h5.2M5.2 5.2l3.7 3.7M15.1 15.1l3.7 3.7M18.8 5.2l-3.7 3.7M8.9 15.1l-3.7 3.7"/></g></svg><span>@ai_biseo_kr</span><span class="dot">·</span><span class="series">4탄 · 프롬프트 4단계</span></div>
+    <div class="progressmeta"><span><b>4</b>개 잠금</span><span><b>4</b>종 템플릿</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="eyebrow"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 2.4v5.2M12 16.4v5.2M2.4 12h5.2M16.4 12h5.2M5.2 5.2l3.7 3.7M15.1 15.1l3.7 3.7M18.8 5.2l-3.7 3.7M8.9 15.1l-3.7 3.7"/></g></svg>4TH · 4 LOCKS</span>
+    <h1>AI 답변이 늘 뻔한 이유,<br /><em>네 가지만</em> 잠그면 끝</h1>
+    <p class="lead">같은 AI인데 누구는 자기 말투로 쓰고, 누구는 “안녕하세요! 오늘은 ~에 대해 알아보겠습니다”만 받습니다.<br />차이는 프롬프트에 <b>기준이 있느냐</b>입니다. 아래 네 줄을 그대로 붙여 보세요.</p>
+    <ul class="chips">
+      <li>역할 · 금지어 · 형식 · 예시</li>
+      <li>복붙용 템플릿 4종</li>
+      <li>영문 프롬프트 + 한국어 해설</li>
+    </ul>
+  </div>
+
+  <section id="locks">
+    <div class="sechead">
+      <span class="secnum">01</span>
+      <div><h2>네 가지 잠금</h2><p>이 순서대로 한 줄씩 붙이면 됩니다. 순서를 바꾸면 효과가 떨어집니다.</p></div>
+    </div>
+    <div class="lockgrid">
+      <div class="lk">
+        <div class="k">LOCK 01 · ROLE &amp; GOAL</div>
+        <h3>역할과 목표 고정</h3>
+        <p>“너는 ○○야”로 시작하고, 이 답으로 <b>무엇을 하게 될지</b>를 한 줄 붙입니다. 역할만 있고 목표가 없으면 예쁘기만 한 글이 나옵니다.</p>
+      </div>
+      <div class="lk">
+        <div class="k">LOCK 02 · ANTI-PATTERN</div>
+        <h3>금지어 목록</h3>
+        <p>“unlock, elevate, dive in, game-changer”처럼 <b>어디서나 보이는 표현</b>을 금지어로 박아 둡니다. AI는 금지어를 피하려고 훨씬 구체적인 단어를 찾습니다.</p>
+      </div>
+      <div class="lk">
+        <div class="k">LOCK 03 · FORMAT</div>
+        <h3>형식·길이 제한</h3>
+        <p>줄 수, 단어 수, 이모지 여부, CTA 개수를 숫자로 못 박습니다. “짧게”는 통하지 않고 “3줄, 40단어 이내”는 통합니다.</p>
+      </div>
+      <div class="lk">
+        <div class="k">LOCK 04 · REAL EXAMPLE</div>
+        <h3>실제 예시 1개</h3>
+        <p>내가 썼거나 잘 됐던 글 한 개를 붙입니다. 설명 100줄보다 예시 1개가 말투를 더 정확하게 옮깁니다.</p>
+      </div>
+    </div>
+    <p class="note">네 줄을 다 채우면 프롬프트가 길어 보이지만, 한 번 만들어 두고 <b>대괄호 안만 바꿔</b> 계속 쓰는 구조입니다.</p>
+  </section>
+
+  <section id="template">
+    <div class="sechead">
+      <span class="secnum">02</span>
+      <div><h2>기본 템플릿 (영문 + 한국어)</h2><p>[ ] 안만 내 상황으로 바꿔 붙여넣으세요. 영문 템플릿 그대로 써도 되고, 마지막에 “Answer in Korean.” 한 줄을 붙이면 한국어로 나옵니다.</p></div>
+    </div>
+
+    <article class="pcard" id="t1">
+      <div class="ptop">
+        <span class="pnum">01</span>
+        <div class="ptitle"><h3>범용 4단계 템플릿</h3><p>카피·설명·기획 어디에나</p></div>
+        <button class="copy" type="button" data-copy-target="#t1-body" aria-label="범용 4단계 템플릿 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">복사</span></button>
+      </div>
+      <div class="pbody" id="t1-body">ROLE — You are a senior copywriter for <mark class="blank">[Korean skincare brand]</mark>.
+GOAL — Write one Instagram caption that makes a first-time reader save the post.
+NEVER — Do not use "unlock", "elevate", "dive in", "game-changer", "in today's fast-paced world", or any emoji.
+FORMAT — 3 lines max. Under 40 words. One call to action. No hashtags inside the text.
+EXAMPLE — Here is a caption that worked for us: "<mark class="blank">[Your skin, three weeks in.]</mark>"
+TASK — Write 3 versions. Mark the strongest one and say why in 10 words.</div>
+      <div class="tagrow"><span>ROLE</span><span>NEVER</span><span>FORMAT</span><span>EXAMPLE</span></div>
+    </article>
+
+    <article class="pcard" id="t2">
+      <div class="ptop">
+        <span class="pnum">02</span>
+        <div class="ptitle"><h3>릴스·쇼츠 대본용</h3><p>20초 세로 영상 스크립트</p></div>
+        <button class="copy" type="button" data-copy-target="#t2-body" aria-label="릴스 대본 템플릿 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">복사</span></button>
+      </div>
+      <div class="pbody" id="t2-body">ROLE — You are a short-form video writer who has taken 3 accounts past 100k followers.
+GOAL — A 20-second vertical script that keeps a cold viewer past second 3.
+NEVER — No "Hey guys", no "in this video", no slow branding intro, no emoji.
+FORMAT — 6 shots. Each shot = [time in seconds] + on-screen text (5 words max) + spoken line (12 words max). Total spoken words under 55.
+EXAMPLE — Opening that worked: "Your AI sounds generic because you gave it nothing to sound like."
+TASK — Topic: <mark class="blank">[prompt tips for office workers]</mark>. Write the 6 shots and one alternate hook line.</div>
+      <div class="tagrow"><span>6 SHOTS</span><span>55 WORDS</span><span>HOOK 0–3s</span></div>
+    </article>
+
+    <article class="pcard" id="t3">
+      <div class="ptop">
+        <span class="pnum">03</span>
+        <div class="ptitle"><h3>업무 이메일·메신저</h3><p>짧고 단호한 비즈니스 톤</p></div>
+        <button class="copy" type="button" data-copy-target="#t3-body" aria-label="업무 이메일 템플릿 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">복사</span></button>
+      </div>
+      <div class="pbody" id="t3-body">ROLE — You are an operations manager at <mark class="blank">[a print shop in Seoul]</mark> who writes to vendors daily.
+GOAL — Get a confirmed delivery date for 22 booth lights.
+NEVER — No "I hope this email finds you well", no apology padding, no "kindly", no three-paragraph buildup.
+FORMAT — Subject line under 8 words. Body under 90 words. One clear ask. One deadline.
+EXAMPLE — Message that got a same-day reply: "Need 22 units by Friday 12/19. Can you confirm today?"
+TASK — Draft the email to <mark class="blank">[vendor name]</mark>. List the 3 facts you need back.</div>
+      <div class="tagrow"><span>90 WORDS</span><span>ONE ASK</span><span>NO FLUFF</span></div>
+    </article>
+
+    <article class="pcard" id="t4">
+      <div class="ptop">
+        <span class="pnum">04</span>
+        <div class="ptitle"><h3>내 말투 학습시키기</h3><p>기존 글 3개를 그대로 먹이기</p></div>
+        <button class="copy" type="button" data-copy-target="#t4-body" aria-label="말투 학습 템플릿 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">복사</span></button>
+      </div>
+      <div class="pbody" id="t4-body">ROLE — You are my writing partner. Below are 3 posts I wrote myself.
+GOAL — Write a new post that a reader could not tell apart from mine.
+NEVER — Do not copy my sentences. Do not add words I never use. Do not explain your process.
+FORMAT — Same length as sample 1. Same line-break habits. Same ending style.
+EXAMPLE — My 3 posts are pasted below between the lines.
+--- SAMPLE 1 ---
+<mark class="blank">[붙여넣기]</mark>
+--- SAMPLE 2 ---
+<mark class="blank">[붙여넣기]</mark>
+--- SAMPLE 3 ---
+<mark class="blank">[붙여넣기]</mark>
+TASK — First, list 5 habits you noticed in my writing. Then write the new post about <mark class="blank">[주제]</mark>.</div>
+      <div class="tagrow"><span>SAMPLE ×3</span><span>HABITS FIRST</span><span>NO COPY</span></div>
+    </article>
+  </section>
+
+  <section id="before">
+    <div class="sechead">
+      <span class="secnum">03</span>
+      <div><h2>전 / 후</h2><p>같은 요청, 프롬프트만 바꿨을 때.</p></div>
+    </div>
+    <div class="ba">
+      <div class="row bad"><b>BEFORE · 프롬프트 한 줄</b><p>“립밤 인스타 캡션 써줘”<br />→ “안녕하세요! 오늘은 여러분께 특별한 립밤을 소개해드리려고 합니다. 촉촉한 보습력으로…”</p></div>
+      <div class="row good"><b>AFTER · 4단계 잠금</b><p>“입술 각질, 3일이면 정리됩니다.”<br />→ 한 줄에 제품, 시간, 결과가 다 들어갑니다. 저장하고 싶어지는 문장은 이렇게 나옵니다.</p></div>
+    </div>
+    <p class="note">차이는 재능이 아니라 <b>기준</b>입니다. 같은 모델에 같은 요청을 해도, 역할·금지어·형식·예시가 있으면 결과가 완전히 달라집니다.</p>
+  </section>
+
+  <section id="tips">
+    <div class="sechead">
+      <span class="secnum">04</span>
+      <div><h2>써 본 뒤에 알게 되는 것</h2><p>처음 세 번은 이렇게 고치면 됩니다.</p></div>
+    </div>
+    <ul class="mini">
+      <li><b>금지어는 5개까지만</b> — 너무 많이 넣으면 AI가 문장을 피하려다 어색해집니다.</li>
+      <li><b>형식은 숫자로</b> — “3줄”, “40단어”, “CTA 1개”. 형용사는 잘 안 먹힙니다.</li>
+      <li><b>예시는 짧은 것 하나</b> — 길면 AI가 예시를 그대로 베낍니다. 1~2문장이면 충분합니다.</li>
+      <li><b>결과가 별로면 한 가지만 고치기</b> — 네 개를 동시에 바꾸면 뭐가 효과였는지 알 수 없습니다.</li>
+      <li><b>템플릿은 저장해 두기</b> — 대괄호 안만 바꿔 쓰면 매번 새로 쓸 필요가 없습니다.</li>
+    </ul>
+  </section>
+
+<footer class="footer">
+  <div class="fbrand"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 2.4v5.2M12 16.4v5.2M2.4 12h5.2M16.4 12h5.2M5.2 5.2l3.7 3.7M15.1 15.1l3.7 3.7M18.8 5.2l-3.7 3.7M8.9 15.1l-3.7 3.7"/></g></svg><span>@ai_biseo_kr</span></div>
+  <p>AI·자동화로 혼자 서비스 만들고 운영하는 과정을<br />도식과 프롬프트로 정리해 올립니다.<br />다음 편도 놓치지 않게 팔로우해 두세요.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="index.html">자료 모음 보기</a>
+    <button class="btn btn-ghost" type="button" data-share="https://ghd061500-hue.github.io/ai-biseo-guide/prompt-4steps.html"><span class="copy-label">공유하기</span></button>
+  </div>
+  <p class="disclaimer">이 자료는 정보 제공 목적의 일반 안내이며, 수익이나 결과를 보장하지 않습니다.<br />외부 서비스의 요금·정책은 바뀔 수 있으니 사용 전에 확인해 주세요.</p>
+  <div class="footlinks">
+    <a href="https://www.instagram.com/ai_biseo_kr/" target="_blank" rel="noopener">인스타그램</a>
+    <a href="web-5styles.html">3탄 브랜드 웹 5가지</a>
+    <a href="tone-guide.html">2탄 말투 가이드</a>
+  </div>
+</footer>
+
+</main>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
