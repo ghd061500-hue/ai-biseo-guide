@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>7 AI workflows I run before 9 A.M. | @ai_biseo_kr</title>
+<meta name="description" content="Seven AI workflows I run before 9 A.M. — inbox triage, daily brief, meeting to action list, follow-up email, quote and contract check, content repurpose, weekly report. Seven copy-paste system prompts plus a 3-step setup." />
+<meta name="theme-color" content="#FBF8F1" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="@ai_biseo_kr" />
+<meta property="og:title" content="7 AI workflows I run before 9 A.M." />
+<meta property="og:description" content="Only four made the video. All seven are here — copy-paste system prompts and the 3-step setup." />
+<meta property="og:url" content="https://ghd061500-hue.github.io/ai-biseo-guide/workflows-7-en.html" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/style.css" />
+<style>
+  .pbody { white-space:pre-wrap; }
+  .timeline { display:grid; gap:8px; margin:14px 0 0; }
+  .timeline .tl { display:grid; grid-template-columns:76px 30px 1fr; gap:12px; align-items:start;
+    border:1px solid var(--border); background:var(--white); border-radius:14px; padding:12px 14px; }
+  .timeline .tl .t { font-size:12.5px; font-weight:800; color:var(--orange-deep); padding-top:2px; }
+  .timeline .tl .n { width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-size:12px; font-weight:800; background:var(--ink); color:#fff; }
+  .timeline .tl.miss .n { background:#fff; color:#B4452A; border:1.5px dashed #E0A292; }
+  .timeline .tl h3 { margin:0 0 3px; font-size:14.5px; }
+  .timeline .tl p { margin:0; font-size:12.5px; color:var(--ink-soft); line-height:1.6; }
+  .timeline .tl .b { display:inline-block; margin-top:7px; font-size:11px; font-weight:800; letter-spacing:.06em;
+    padding:3px 8px; border-radius:999px; background:var(--orange-pale2); color:var(--orange-deep); border:1px solid var(--orange-pale); }
+  .timeline .tl.miss .b { background:#FCF1ED; color:#B4452A; border-color:#E6C9C0; }
+  .packgrid { display:grid; gap:10px; margin:0 0 18px; }
+  .packgrid .pk { border:1px solid var(--border); background:var(--white); border-radius:14px; padding:14px 16px; }
+  .packgrid .pk .k { font-size:11.5px; font-weight:800; letter-spacing:.14em; color:var(--orange-deep); }
+  .packgrid .pk h3 { margin:4px 0 4px; font-size:16px; }
+  .packgrid .pk p { margin:0; font-size:13px; color:var(--ink-soft); line-height:1.65; }
+  .mini { margin:10px 0 0; padding-left:18px; font-size:13px; color:var(--ink-soft); line-height:1.7; }
+  .mini li { margin-bottom:3px; }
+  .langswitch { display:inline-flex; align-items:center; gap:6px; margin-top:10px; font-size:12.5px; font-weight:800;
+    color:var(--orange-deep); text-decoration:none; border:1px solid var(--orange-pale); background:var(--orange-pale2);
+    border-radius:999px; padding:6px 12px; }
+  .steps3 { display:grid; gap:10px; margin:14px 0 0; }
+  .steps3 .st { display:grid; grid-template-columns:36px 1fr; gap:12px; border:1px solid var(--border);
+    background:var(--white); border-radius:14px; padding:14px 16px; }
+  .steps3 .st .n { width:28px; height:28px; border-radius:50%; background:var(--ink); color:#fff; font-size:13px;
+    font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .steps3 .st h3 { margin:0 0 4px; font-size:15px; }
+  .steps3 .st p { margin:0; font-size:13px; color:var(--ink-soft); line-height:1.7; }
+  .steps3 .st code { font-size:12.5px; background:#F3F0E8; border-radius:6px; padding:2px 6px; }
+  .note { margin:14px 0 0; font-size:12.5px; color:var(--ink-soft); line-height:1.7; background:#F7F4EC;
+    border-left:3px solid var(--orange-pale); padding:10px 12px; border-radius:0 10px 10px 0; }
+</style>
+</head>
+<body data-storage-key="aibiseo:workflows7en:v1">
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brandrow"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 2.4v5.2M12 16.4v5.2M2.4 12h5.2M16.4 12h5.2M5.2 5.2l3.7 3.7M15.1 15.1l3.7 3.7M18.8 5.2l-3.7 3.7M8.9 15.1l-3.7 3.7"/></g></svg><span>@ai_biseo_kr</span><span class="dot">·</span><span class="series">REEL 06 · 7 WORKFLOWS</span></div>
+    <div class="progressmeta"><span><b>7</b> prompts</span><span>before 9 A.M.</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="eyebrow"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 2.4v5.2M12 16.4v5.2M2.4 12h5.2M16.4 12h5.2M5.2 5.2l3.7 3.7M15.1 15.1l3.7 3.7M18.8 5.2l-3.7 3.7M8.9 15.1l-3.7 3.7"/></g></svg>6TH · 7 WORKFLOWS</span>
+    <h1>7 AI workflows<br />I run <em>before 9 A.M.</em></h1>
+    <p class="lead">Only <b>four</b> made the video. #2, #4 and #6 were cut on purpose — all seven are here.<br />Each one is a <b>paste-once system prompt</b>, not a tip.</p>
+    <ul class="chips">
+      <li>7 copy-paste prompts</li>
+      <li>07:30 → 08:50 order</li>
+      <li>ChatGPT · Claude setup</li>
+    </ul>
+    <a class="langswitch" href="workflows-7.html">🇰🇷 한국어 버전</a>
+  </div>
+
+  <section id="why">
+    <div class="sechead">
+      <span class="secnum">01</span>
+      <div><h2>Why three are missing</h2><p>This is the <b>0.6-second flash</b> you saw for #2, #4 and #6.</p></div>
+    </div>
+    <div class="packgrid">
+      <div class="pk">
+        <div class="k">FORMAT</div>
+        <h3>The incomplete numbered listicle</h3>
+        <p>Jump 1 → 3 → 5 → 7 and people stop, rewind and check the number they missed. That pause is where saves and comments come from. Even if you watch to the end, four is all you get.</p>
+      </div>
+      <div class="pk">
+        <div class="k">HERE</div>
+        <h3>All seven, in order</h3>
+        <p>The three that were cut — <b>#2 daily brief</b>, <b>#4 follow-up email</b>, <b>#6 content repurpose</b> — sit in their slots below. Work down the page.</p>
+      </div>
+      <div class="pk">
+        <div class="k">RULE</div>
+        <h3>Do not load all seven at once</h3>
+        <p>Seven sets of rules in one prompt fight each other. Start with the one you use daily, run it for three days, then add the next.</p>
+      </div>
+    </div>
+    <p class="note">Not one prompt line appears in the video. On screen: the output and the workflow name. The prompts are here.</p>
+  </section>
+
+  <section id="order">
+    <div class="sechead">
+      <span class="secnum">02</span>
+      <div><h2>07:30 → 08:50, the actual order</h2><p>Run them in this order and you are done before nine.</p></div>
+    </div>
+    <div class="timeline">
+      <div class="tl"><span class="t">07:30</span><span class="n">1</span>
+        <div><h3>Inbox triage</h3><p>30 overnight emails → the 3 that need a reply</p><span class="b">IN THE VIDEO</span></div></div>
+      <div class="tl miss"><span class="t">07:45</span><span class="n">2</span>
+        <div><h3>Daily brief</h3><p>calendar + notes + leftovers → today's 3 blocks</p><span class="b">CUT FROM THE VIDEO</span></div></div>
+      <div class="tl"><span class="t">08:10</span><span class="n">3</span>
+        <div><h3>Meeting → action list</h3><p>recording or notes → owners and dates</p><span class="b">IN THE VIDEO</span></div></div>
+      <div class="tl miss"><span class="t">08:20</span><span class="n">4</span>
+        <div><h3>Follow-up email</h3><p>a thread with no answer for 3 days → 3 sentences</p><span class="b">CUT FROM THE VIDEO</span></div></div>
+      <div class="tl"><span class="t">08:25</span><span class="n">5</span>
+        <div><h3>Quote &amp; contract check</h3><p>quote or contract → missing terms and risky clauses only</p><span class="b">IN THE VIDEO</span></div></div>
+      <div class="tl miss"><span class="t">08:40</span><span class="n">6</span>
+        <div><h3>Content repurpose</h3><p>meeting, notes, a client question → one 15s script</p><span class="b">CUT FROM THE VIDEO</span></div></div>
+      <div class="tl"><span class="t">08:50</span><span class="n">7</span>
+        <div><h3>Weekly report, 5 lines</h3><p>scattered notes and chats → five lines</p><span class="b">IN THE VIDEO</span></div></div>
+    </div>
+  </section>
+
+  <section id="packs">
+    <div class="sechead">
+      <span class="secnum">03</span>
+      <div><h2>All seven prompts</h2><p>Hit <b>Copy</b> and change only what is in brackets.</p></div>
+    </div>
+
+    <article class="pcard" id="w1">
+      <div class="ptop">
+        <span class="pnum">01</span>
+        <div class="ptitle"><h3>Inbox triage</h3><p>07:30 · 30 overnight emails</p></div>
+        <button class="copy" type="button" data-copy-target="#w1-body" aria-label="Copy prompt 1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">Copy</span></button>
+      </div>
+      <div class="pbody" id="w1-body">Role — You are a chief of staff with ten years of experience. Read overnight email and make it possible for me to clear it in three minutes.
+
+Input — [INBOX] is a dump of sender, subject and body in no particular order. Ignore the formatting, read the content.
+
+Output — only these three blocks, in this order, nothing else.
+1) Reply now — the 3 that need an answer today — table
+   | sender | request in one line | the one line the reply must contain | deadline |
+2) Read today — one line each, max 5
+3) No reply needed — ads, notifications, cc-only: count and type only
+
+Rules
+· Ads and automated notifications go to 3). Never into 1).
+· Never invent a deadline or an amount. If it is not in the text, write "not stated".
+· If you cannot decide, write "check — [what to check]".
+
+[INBOX]
+paste the raw emails here</div>
+    </article>
+
+    <article class="pcard" id="w2">
+      <div class="ptop">
+        <span class="pnum">02</span>
+        <div class="ptitle"><h3>Daily brief <span style="color:#B4452A;font-size:12px;font-weight:800">· cut from the video</span></h3><p>07:45 · calendar + notes + leftovers</p></div>
+        <button class="copy" type="button" data-copy-target="#w2-body" aria-label="Copy prompt 2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">Copy</span></button>
+      </div>
+      <div class="pbody" id="w2-body">Role — You plan my day. Combine today's calendar, what I did not finish yesterday, and what arrived this morning into one order of work.
+
+Input — [CALENDAR], [YESTERDAY NOTES], [NEW REQUESTS].
+
+Output — only these three blocks.
+1) Today's 3 — for each: what / how many minutes / why now in one line
+2) Deadlines I cannot move — time and who, one line each
+3) Mine vs delegable — two columns
+
+Rules
+· Subtract travel and prep time between events before you place any block.
+· If no time is left, write "no block — [what to drop]".
+· Never more than three. A fourth is not a priority.
+
+[CALENDAR]
+...
+[YESTERDAY NOTES]
+...
+[NEW REQUESTS]
+...</div>
+    </article>
+
+    <article class="pcard" id="w3">
+      <div class="ptop">
+        <span class="pnum">03</span>
+        <div class="ptitle"><h3>Meeting → action list</h3><p>08:10 · 42 min recording → owners</p></div>
+        <button class="copy" type="button" data-copy-target="#w3-body" aria-label="Copy prompt 3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">Copy</span></button>
+      </div>
+      <div class="pbody" id="w3-body">Role — You are the meeting scribe. Turn a recording or messy notes into an action list I can send the moment the call ends.
+
+Input — [TRANSCRIPT OR NOTES]. Out of order is fine.
+
+Output — only these three blocks.
+1) Action list — table
+   | task | owner | due | evidence (one line, quoted) |
+2) Decided — confirmed items only, one line each
+3) Next agenda — 3 lines
+
+Rules
+· No owner in the transcript → "unassigned". No date → "not stated".
+· Anything inferred goes with "(inferred)".
+· Drop small talk and repeats. Keep decisions and tasks.
+
+[TRANSCRIPT]
+...</div>
+    </article>
+
+    <article class="pcard" id="w4">
+      <div class="ptop">
+        <span class="pnum">04</span>
+        <div class="ptitle"><h3>Follow-up email <span style="color:#B4452A;font-size:12px;font-weight:800">· cut from the video</span></h3><p>08:20 · a thread that went quiet</p></div>
+        <button class="copy" type="button" data-copy-target="#w4-body" aria-label="Copy prompt 4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">Copy</span></button>
+      </div>
+      <div class="pbody" id="w4-body">Role — You write vendor and client email. Write three sentences that lift a silent thread back up.
+
+Input — [THREAD] the past messages. [RELATIONSHIP] client / partner / new lead. [WINDOW] when I need the answer.
+
+Output — only these three.
+1) Subject — under 60 characters, no pressure words
+2) Body, exactly three sentences
+   · sentence 1: restate the open request in one line
+   · sentence 2: two options, easy to pick from
+   · sentence 3: ask for the date once, politely
+3) Best send time — one day and hour, with one line why
+
+Rules
+· Never open with "just following up".
+· No pressure, no exclamation marks, no emoji.
+· Do not re-ask anything they already answered.
+
+[THREAD]
+...</div>
+    </article>
+
+    <article class="pcard" id="w5">
+      <div class="ptop">
+        <span class="pnum">05</span>
+        <div class="ptitle"><h3>Quote &amp; contract check</h3><p>08:25 · 8 clauses → 2 flags</p></div>
+        <button class="copy" type="button" data-copy-target="#w5-body" aria-label="Copy prompt 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">Copy</span></button>
+      </div>
+      <div class="pbody" id="w5-body">Role — You review quotes and contracts. Find only what is missing and what is risky. Do not list the good parts.
+
+Input — [DOCUMENT] the quote or contract text.
+
+Output — only these three blocks.
+1) Table
+   | item | as written | verdict |
+   · verdict is one of "present / missing / unclear"
+   · always check: lead time, payment date, tax included, shipping and install, unit of quantity, defect and return terms, penalty
+2) Flags — at most 3, each with one line on why it is risky
+3) Questions to send back — 3, written as sentences I can paste
+
+Rules
+· Never invent a clause. If it is absent, mark "missing" only.
+· Copy amounts exactly; anything you calculated gets "(calculated)".
+· Legal judgement goes to "check — professional review".
+
+[DOCUMENT]
+...</div>
+    </article>
+
+    <article class="pcard" id="w6">
+      <div class="ptop">
+        <span class="pnum">06</span>
+        <div class="ptitle"><h3>Content repurpose <span style="color:#B4452A;font-size:12px;font-weight:800">· cut from the video</span></h3><p>08:40 · notes → one 15s script</p></div>
+        <button class="copy" type="button" data-copy-target="#w6-body" aria-label="Copy prompt 6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">Copy</span></button>
+      </div>
+      <div class="pbody" id="w6-body">Role — You write short vertical video. Pick one usable story out of a meeting, a note or a client question and turn it into a 15-second script.
+
+Input — [MATERIAL] meeting notes, a client question, or something that happened to me.
+
+Output — only these three blocks.
+1) Three hooks — max 8 words each, the first word has to stop the scroll
+2) 15-second script — 0–3s / 3–10s / 10–15s, with the on-screen line and the voice line kept separate
+3) Three cards — each "one-line title + two lines of body"
+
+Rules
+· Numbers and examples only from the input. Never invent a figure.
+· No "guaranteed", "perfect", "always".
+· No repeated line. One new piece of information every three seconds.
+
+[MATERIAL]
+...</div>
+    </article>
+
+    <article class="pcard" id="w7">
+      <div class="ptop">
+        <span class="pnum">07</span>
+        <div class="ptitle"><h3>Weekly report, 5 lines</h3><p>08:50 · 3 sources → 5 lines</p></div>
+        <button class="copy" type="button" data-copy-target="#w7-body" aria-label="Copy prompt 7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">Copy</span></button>
+      </div>
+      <div class="pbody" id="w7-body">Role — You write the weekly update. Compress scattered notes, chats and a done list into five lines a director reads in thirty seconds.
+
+Input — [NOTES], [CHATS], [DONE LIST]. Any order.
+
+Output — exactly five lines, no numbering.
+1) The week in one line — include one number
+2) Three things done — result plus number for each
+3) One blocker — one line of cause
+4) Next week's first priority — one line
+5) What I need — who, and for what
+
+Rules
+· If a number is not in the input, write "not stated".
+· No reflection, no resolve. Facts and figures only.
+· Never more than five lines. If it spills, cut 2).
+
+[NOTES]
+...
+[CHATS]
+...
+[DONE LIST]
+...</div>
+    </article>
+  </section>
+
+  <section id="setup">
+    <div class="sechead">
+      <span class="secnum">04</span>
+      <div><h2>Three steps to set it up</h2><p>Do it once, and every morning after is paste and press.</p></div>
+    </div>
+    <div class="steps3">
+      <div class="st"><span class="n">1</span><div><h3>Custom instructions — ChatGPT</h3><p><code>Settings → Personalization → Custom instructions</code>. Put in the single workflow you use most. All seven at once fight each other.</p></div></div>
+      <div class="st"><span class="n">2</span><div><h3>One project each — Claude</h3><p><code>Projects → New project</code>, one per workflow. Paste the prompt into project instructions and upload your templates and glossary as files.</p></div></div>
+      <div class="st"><span class="n">3</span><div><h3>Put it on a clock</h3><p>Inbox at 07:25, meeting notes at 08:05, weekly report at 08:45. Schedule the same prompt and you never press the button.</p></div></div>
+    </div>
+    <p class="note">You do not need all seven every day. <b>Inbox + meeting notes</b> alone gives back half an hour.</p>
+  </section>
+
+  <section id="caveat">
+    <div class="sechead">
+      <span class="secnum">05</span>
+      <div><h2>Before you use it</h2><p>The lines people who do this well never cross.</p></div>
+    </div>
+    <ul class="mini">
+      <li><b>Strip personal data</b> — remove ID numbers, card numbers, bank details before pasting. Mask names and phone numbers when they are not needed.</li>
+      <li><b>Check the numbers</b> — verify anything the model calculated against the source. A tidy table is where people skip the check.</li>
+      <li><b>You decide</b> — quotes, contracts and compensation: use the draft as a second opinion, decide yourself.</li>
+      <li><b>Show it the tone</b> — paste one reply you liked and say "this tone". It stabilizes fast.</li>
+      <li><b>Add one at a time</b> — after three days, drop what you never opened. Two used daily beats seven admired.</li>
+    </ul>
+  </section>
+
+<footer class="footer">
+  <div class="fbrand"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 2.4v5.2M12 16.4v5.2M2.4 12h5.2M16.4 12h5.2M5.2 5.2l3.7 3.7M15.1 15.1l3.7 3.7M18.8 5.2l-3.7 3.7M8.9 15.1l-3.7 3.7"/></g></svg><span>@ai_biseo_kr</span></div>
+  <p>I build and run small services alone with AI, one diagram and one prompt at a time. Follow along for the next one.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="index.html">All guides</a>
+    <button class="btn btn-ghost" type="button" data-share="https://ghd061500-hue.github.io/ai-biseo-guide/workflows-7-en.html"><span class="copy-label">Share</span></button>
+  </div>
+  <p class="disclaimer">This is general information, not a guarantee of results.<br />Verify amounts, contracts and legal points against the original and with a professional.</p>
+  <div class="footlinks">
+    <a href="https://www.instagram.com/ai_biseo_kr/" target="_blank" rel="noopener">Instagram</a>
+    <a href="workflows-7.html">한국어 버전</a>
+    <a href="ai-secretary-pack-en.html">Reel 05 · Secretary pack</a>
+  </div>
+</footer>
+
+</main>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
