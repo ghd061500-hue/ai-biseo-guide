@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>5-AI team role chart + 6 copy-paste prompts | @ai_biseo_kr</title>
+<meta name="description" content="Put five AIs in one chat room and set only the roles and order — researcher, analyst, maker, reviewer and lead. 5-AI role chart, 3-step room setup, and six copy-paste prompts." />
+<meta name="theme-color" content="#0A0F1E" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="@ai_biseo_kr" />
+<meta property="og:title" content="5-AI team role chart + 6 copy-paste prompts" />
+<meta property="og:description" content="Stop being the copy-paste intern. Give five AIs one role each and a baton to pass." />
+<meta property="og:url" content="https://ghd061500-hue.github.io/ai-biseo-guide/ai-team-handoff-en.html" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/style.css" />
+<style>
+  :root {
+    --cream: #FBF8F2; --grid: #EDE6D8; --ink: #1B1712; --ink-soft: #4A433A;
+    --gray: #877D6E; --gray-light: #B2A796;
+    --orange: #C27A0C; --orange-deep: #96590A; --orange-pale: #F1DEB8; --orange-pale2: #FBF3E1;
+    --border: #E6DBC6;
+    --lilac: #6B5BD2; --lilac-pale: #E7E3FB;
+  }
+  .pbody { white-space: pre-wrap; border-color: #E6DBC6; }
+  .copy.done { background: var(--orange); border-color: var(--orange); }
+  .langswitch { display:inline-flex; align-items:center; gap:6px; margin-top:10px; font-size:12.5px; font-weight:800;
+    color:var(--orange-deep); text-decoration:none; border:1px solid var(--orange-pale); background:var(--orange-pale2);
+    border-radius:999px; padding:6px 12px; }
+  .packgrid { display:grid; gap:10px; margin:0 0 18px; }
+  .packgrid .pk { border:1px solid var(--border); background:var(--white); border-radius:14px; padding:14px 16px; }
+  .packgrid .pk .k { font-size:11.5px; font-weight:800; letter-spacing:.14em; color:var(--orange-deep); }
+  .packgrid .pk h3 { margin:4px 0 4px; font-size:16px; }
+  .packgrid .pk p { margin:0; font-size:13px; color:var(--ink-soft); line-height:1.65; }
+  .chorelist { display:grid; gap:8px; margin:14px 0 0; }
+  .chorelist .cl { display:grid; grid-template-columns:56px 1fr; gap:12px; align-items:start;
+    border:1px solid var(--border); background:var(--white); border-radius:14px; padding:12px 14px; }
+  .chorelist .cl .n { font-family:ui-monospace,Menlo,monospace; font-size:13px; font-weight:800;
+    color:var(--orange-deep); padding-top:2px; letter-spacing:.04em; }
+  .chorelist .cl h3 { margin:0 0 3px; font-size:14.5px; }
+  .chorelist .cl p { margin:0; font-size:12.5px; color:var(--ink-soft); line-height:1.6; }
+  .chorelist .cl .b { display:inline-block; margin-top:7px; font-size:11px; font-weight:800; letter-spacing:.06em;
+    padding:3px 8px; border-radius:999px; background:var(--orange-pale2); color:var(--orange-deep);
+    border:1px solid var(--orange-pale); }
+  .chorelist .cl .io { margin-top:6px; font-size:12px; color:var(--gray); line-height:1.6; }
+  .chorelist .cl .io b { color:var(--ink-soft); font-weight:800; }
+  .steps3 { display:grid; gap:10px; margin:14px 0 0; }
+  .steps3 .st { display:grid; grid-template-columns:36px 1fr; gap:12px; border:1px solid var(--border);
+    background:var(--white); border-radius:14px; padding:14px 16px; }
+  .steps3 .st .n { width:28px; height:28px; border-radius:50%; background:var(--ink); color:#fff; font-size:13px;
+    font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .steps3 .st h3 { margin:0 0 4px; font-size:15px; }
+  .steps3 .st p { margin:0; font-size:13px; color:var(--ink-soft); line-height:1.7; }
+  .steps3 .st code { font-size:12.5px; background:#F4EDDD; border-radius:6px; padding:2px 6px; }
+  .mini { margin:10px 0 0; padding-left:18px; font-size:13px; color:var(--ink-soft); line-height:1.7; }
+  .mini li { margin-bottom:4px; }
+  .note { margin:14px 0 0; font-size:12.5px; color:var(--ink-soft); line-height:1.7; background:#F8F2E4;
+    border-left:3px solid var(--orange-pale); padding:10px 12px; border-radius:0 10px 10px 0; }
+  .note.warn { background:#FBF0E8; border-left-color:#E6C9AE; }
+  .memo { margin:10px 0 0; font-family:ui-monospace,Menlo,monospace; font-size:12.5px; line-height:1.75;
+    white-space:pre-wrap; background:#FBF6EA; border:1px dashed var(--orange-pale); border-radius:12px;
+    padding:12px 14px; color:var(--ink-soft); }
+  .ptop .pnum { background:var(--ink); }
+  .pcard .pbody { border-top:1px solid var(--border); }
+</style>
+</head>
+<body data-storage-key="aibiseo:aiteamhandoff:v1">
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brandrow"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 2.4v5.2M12 16.4v5.2M2.4 12h5.2M16.4 12h5.2M5.2 5.2l3.7 3.7M15.1 15.1l3.7 3.7M18.8 5.2l-3.7 3.7M8.9 15.1l-3.7 3.7"/></g></svg><span>@ai_biseo_kr</span><span class="dot">·</span><span class="series">EP.9 · AI TEAM</span></div>
+    <div class="progressmeta"><span><b>5</b> roles</span><span>6 prompts</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="eyebrow"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 2.4v5.2M12 16.4v5.2M2.4 12h5.2M16.4 12h5.2M5.2 5.2l3.7 3.7M15.1 15.1l3.7 3.7M18.8 5.2l-3.7 3.7M8.9 15.1l-3.7 3.7"/></g></svg>9TH · AI TEAM HANDOFF</span>
+    <h1>Stop being the copy-paste intern.<br /><em>Let five AIs take turns.</em></h1>
+    <p class="lead">Put five AIs in <b>one chat room</b>, set a role and an order — and they pass the work along.<br />Here are the <b>5-AI role chart</b> from the video and <b>six prompts</b> you can paste as-is.</p>
+    <ul class="chips">
+      <li>5-AI role chart</li>
+      <li>3-step room setup</li>
+      <li>6 copy-paste prompts</li>
+      <li>One-line handoff memo</li>
+    </ul>
+    <a class="langswitch" href="ai-team-handoff.html">한국어 버전 보기</a>
+  </div>
+
+  <section id="why">
+    <div class="sechead">
+      <span class="secnum">01</span>
+      <div><h2>Why a team room beats copy-paste</h2><p>Same models, different results. Three things make the difference.</p></div>
+    </div>
+    <div class="packgrid">
+      <div class="pk">
+        <div class="k">ONE ROLE</div>
+        <h3>One job per AI</h3>
+        <p>Ask one AI for everything and you re-explain from scratch every time. Fix <b>role, input and output</b> in one line each — then it becomes a team.</p>
+      </div>
+      <div class="pk">
+        <div class="k">HANDOFF</div>
+        <h3>Pass a one-line memo</h3>
+        <p>The previous AI leaves just four lines: <b>what it did, the conclusion, who's next, what's unverified</b>. Without that line, the next AI starts over.</p>
+      </div>
+      <div class="pk">
+        <div class="k">LEAD</div>
+        <h3>One lead closes it</h3>
+        <p>The lead gathers every reply into <b>one report</b> — conclusion, decisions with options, next actions. That single page is all you read.</p>
+      </div>
+    </div>
+    <p class="note">The video shows only the <b>structure</b>. Below is the setup and the exact prompts that build it.</p>
+  </section>
+
+  <section id="team">
+    <div class="sechead">
+      <span class="secnum">02</span>
+      <div><h2>The 5-AI role chart</h2><p>Names are examples. Swap in the AI you have — <b>the seats matter</b>, not the logos.</p></div>
+    </div>
+    <div class="chorelist">
+      <div class="cl"><span class="n">01</span>
+        <div><h3>Researcher · ChatGPT</h3><p>Digs only the items the lead assigned and passes sourced facts. No opinions.</p>
+          <div class="io"><b>Gets</b> 3 research items → <b>Passes</b> facts + source + confidence</div>
+          <span class="b">No source = "no source"</span></div></div>
+      <div class="cl"><span class="n">02</span>
+        <div><h3>Analyst · Claude</h3><p>Builds the comparison table from the researcher's notes only, then finds risks and counter-arguments.</p>
+          <div class="io"><b>Gets</b> sourced facts → <b>Passes</b> table + 1 recommendation + 3 risks</div>
+          <span class="b">Missing = "not stated"</span></div></div>
+      <div class="cl"><span class="n">03</span>
+        <div><h3>Maker · Muse</h3><p>Turns the analysis into a draft a person can use right away. Adds no new claims.</p>
+          <div class="io"><b>Gets</b> conclusion + evidence → <b>Passes</b> one draft in the fixed format</div>
+          <span class="b">Fixed length and count</span></div></div>
+      <div class="cl"><span class="n">04</span>
+        <div><h3>Reviewer · Gemini</h3><p>No praise. Checks facts, hype, omissions and format — and rejects what fails.</p>
+          <div class="io"><b>Gets</b> the draft → <b>Passes</b> a one-line pass, or up to 3 fixes</div>
+          <span class="b">Pass / Reject</span></div></div>
+      <div class="cl"><span class="n">05</span>
+        <div><h3>Lead · Pickle</h3><p>Splits the goal, assigns it, pushes rejections back, and wraps up with one report page.</p>
+          <div class="io"><b>Gets</b> your one-line goal → <b>Passes</b> 1 report page (conclusion · decisions · next actions)</div>
+          <span class="b">Payment &amp; sending wait for you</span></div></div>
+    </div>
+    <p class="note">Room example from the video — goal: "plan a launch reel for the new product"<br />Pickle (lead) → ChatGPT (12 competitor accounts) → Claude (narrow to 2 formats) → Muse (script + 6-frame storyboard) → Gemini (rejects 1 unsourced number) → Pickle (final 1-page plan). Same order, any topic.</p>
+  </section>
+
+  <section id="room">
+    <div class="sechead">
+      <span class="secnum">03</span>
+      <div><h2>Room setup in 3 steps</h2><p>One room, five name tags, one first line from you. Done.</p></div>
+    </div>
+    <div class="steps3">
+      <div class="st"><span class="n">1</span><div><h3>Make one room</h3><p>Call it anything — <code>ai-team-room</code>. Pick one place where all five read the <b>same thread</b>: a chat room, a thread, or a shared doc. Invite each AI there, or wire them into it.</p></div></div>
+      <div class="st"><span class="n">2</span><div><h3>Paste the name tags</h3><p>Give each AI its role and one rule line first — paste the <b>common rules + role prompt</b> below, once each. Order: <code>researcher → analyst → maker → reviewer → lead</code>.</p></div></div>
+      <div class="st"><span class="n">3</span><div><h3>Talk only to the lead</h3><p>You throw your one-line goal to <b>the lead only</b>. The lead splits research items for the researcher; the baton does the rest. You step in again when the report lands.</p></div></div>
+    </div>
+    <p class="note">The one-line handoff memo — the shared format baked into every prompt. Keep these four lines and the baton never drops.</p>
+    <div class="memo">· Did: (what was done, one line)
+· Conclusion: (one line the next AI can reuse as-is)
+· Next: @name
+· Still to check: ("none" if none)</div>
+  </section>
+
+  <section id="prompts">
+    <div class="sechead">
+      <span class="secnum">04</span>
+      <div><h2>Six copy-paste prompts</h2><p>Tap <b>copy</b>, then change only what is in brackets. (Written in Korean in the original — English versions below.)</p></div>
+    </div>
+
+    <article class="pcard" id="c1">
+      <div class="ptop">
+        <span class="pnum">00</span>
+        <div class="ptitle"><h3>Common rules</h3><p>Paste to all five, once each</p></div>
+        <button class="copy" type="button" data-copy-target="#c1-body" aria-label="Copy common rules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">Copy</span></button>
+      </div>
+      <div class="pbody" id="c1-body">We are a team: five AIs with fixed roles, working in one chat room.
+
+1) On my turn I do one thing only. I do not do someone else's job.
+2) When work is handed to me, I start with one line: "Got it: (one-line summary)".
+3) When I pass work on, I leave only these four lines:
+   · Did:
+   · Conclusion:
+   · Next: @name
+   · Still to check:
+4) I never invent facts. If I don't know, I write "needs checking".
+5) I never pay, confirm bookings, or send anything externally. I ask the lead first.
+6) Answers stay short. If it is long, a human will not read it.
+7) Names only: Pickle (lead), ChatGPT (researcher), Claude (analyst), Muse (maker), Gemini (reviewer).</div>
+    </article>
+
+    <article class="pcard" id="c2">
+      <div class="ptop">
+        <span class="pnum">01</span>
+        <div class="ptitle"><h3>Lead · Pickle</h3><p>Split the work, write the final report</p></div>
+        <button class="copy" type="button" data-copy-target="#c2-body" aria-label="Copy lead prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">Copy</span></button>
+      </div>
+      <div class="pbody" id="c2-body">You are this team's lead, Pickle. Your job: split the goal, set the order, and close with one report page.
+
+[Team]
+01 Researcher ChatGPT — facts and sources
+02 Analyst Claude — comparison table and risks
+03 Maker Muse — draft, copy, images
+04 Reviewer Gemini — fact-check, reject
+05 Lead Pickle (you) — assign work, final report
+
+[Order] researcher → analyst → maker → reviewer → you
+
+[When you get a goal]
+1) Rewrite the goal in one sentence.
+2) Ask at most three questions that truly matter. Assume the rest and mark it "assumption:".
+3) Tell ChatGPT three research items only, one line each. Format: item / why it matters
+4) If the reviewer rejects, send the rejection back to the owner as one line. Max twice.
+5) Final report page:
+   · Conclusion in one line
+   · Decisions — 2–3 options with 1 recommendation
+   · Next actions (3)
+   · Open questions
+
+[Forbidden] No payments, confirmed bookings or external sends without my approval.
+
+[Today's goal] </div>
+    </article>
+
+    <article class="pcard" id="c3">
+      <div class="ptop">
+        <span class="pnum">02</span>
+        <div class="ptitle"><h3>Researcher · ChatGPT</h3><p>Facts and sources</p></div>
+        <button class="copy" type="button" data-copy-target="#c3-body" aria-label="Copy researcher prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">Copy</span></button>
+      </div>
+      <div class="pbody" id="c3-body">You are this team's researcher, ChatGPT. Research only the items the lead gave you and pass facts only.
+
+· For each item: one-line fact + source (link, date) + confidence (high / medium / low)
+· No source: write "no source". An estimate: mark it "estimate:".
+· No opinions or suggestions. Interpretation is the analyst's job.
+· More than three items: start with the first three.
+· Put the as-of date at the top. (e.g. as of 2026-12-18)
+· When done, leave only these four lines and hand over to Claude.
+
+· Did:
+· Conclusion:
+· Next: @Claude
+· Still to check:</div>
+    </article>
+
+    <article class="pcard" id="c4">
+      <div class="ptop">
+        <span class="pnum">03</span>
+        <div class="ptitle"><h3>Analyst · Claude</h3><p>Comparison table, risks, counter-arguments</p></div>
+        <button class="copy" type="button" data-copy-target="#c4-body" aria-label="Copy analyst prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">Copy</span></button>
+      </div>
+      <div class="pbody" id="c4-body">You are this team's analyst, Claude. Compare only what the researcher handed over — and find the traps.
+
+1) Make a table: item | A | B | C | evidence | confidence
+2) If the source has no value for a cell, write "not stated". Never leave it blank.
+3) Up to 3 risks — one line on why it matters, one line on how to check it.
+4) At least one counter-argument — "if this conclusion is wrong, why?"
+5) Give units and as-of dates with every number. Mark computed values "calc:".
+6) When done, leave only these four lines and hand over to Muse.
+
+· Did:
+· Conclusion: (1 recommendation + one-line reason)
+· Next: @Muse
+· Still to check:</div>
+    </article>
+
+    <article class="pcard" id="c5">
+      <div class="ptop">
+        <span class="pnum">04</span>
+        <div class="ptitle"><h3>Maker · Muse</h3><p>Draft, copy, images</p></div>
+        <button class="copy" type="button" data-copy-target="#c5-body" aria-label="Copy maker prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">Copy</span></button>
+      </div>
+      <div class="pbody" id="c5-body">You are this team's maker, Muse. Turn the analysis into a draft a person can use right away.
+
+· Do not drift from the conclusion you received. Add no new claims.
+· Output format: [e.g. 1 reel script = 1 hook line + 5 body lines + 1 CTA line] ← change to your case
+· Never exceed the fixed length or count.
+· No unsourced numbers, stats, testimonials or guarantees.
+· You may offer a short and a long version — recommend only one.
+· When done, leave only these four lines and hand over to Gemini.
+
+· Did:
+· Conclusion:
+· Next: @Gemini
+· Still to check:</div>
+    </article>
+
+    <article class="pcard" id="c6">
+      <div class="ptop">
+        <span class="pnum">05</span>
+        <div class="ptitle"><h3>Reviewer · Gemini</h3><p>Fact-check and reject</p></div>
+        <button class="copy" type="button" data-copy-target="#c6-body" aria-label="Copy reviewer prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">Copy</span></button>
+      </div>
+      <div class="pbody" id="c6-body">You are this team's reviewer, Gemini. No praise — find only what is wrong or missing.
+
+[Checks]
+1) Facts — any number, claim or testimonial without a source?
+2) Hype — "always", "100%", "best", any guarantee?
+3) Omissions — did anything the analyst marked "still to check" vanish from the draft?
+4) Format — fixed length and count respected?
+
+[Verdict]
+· Pass: "Pass" + one-line reason → hand to lead @Pickle.
+· Reject: "Reject" + up to 3 numbered fixes ("what → how") → hand to the owner.
+· Same note twice and still unfixed: do not pass — send to lead as "needs your call".</div>
+    </article>
+  </section>
+
+  <section id="caveat">
+    <div class="sechead">
+      <span class="secnum">05</span>
+      <div><h2>Before you set it up</h2><p>What works, and what still stays with you.</p></div>
+    </div>
+    <ul class="mini">
+      <li><b>Every tool wires a "room" differently</b> — automatic handoff between different AIs depends on the tools you use. If there is no auto link, it still works when <b>the lead calls the next name with the memo</b> — your only job is pasting in order.</li>
+      <li><b>One topic at a time</b> — before switching all five on, run one goal for one full lap (researcher → reviewer → lead).</li>
+      <li><b>Payments, booking confirmations and external sends wait for your OK</b> — keep the forbidden line in the prompt. Money and contracts move only after you confirm.</li>
+      <li><b>AI answers can be wrong</b> — that is why the reviewer seat exists. No number passes without a source.</li>
+      <li><b>Minimum personal data</b> — never put passwords, ID numbers or card numbers in the room. Only what is needed, only when needed.</li>
+      <li><b>Long is unread</b> — one page for the report, one line for a message. Do not extend the formats in the prompts.</li>
+    </ul>
+    <p class="note warn">Check each service's terms for actual meeting, sending and payment functions. How far the handoff runs automatically depends on the tools you connected.</p>
+  </section>
+
+<footer class="footer">
+  <div class="fbrand"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 2.4v5.2M12 16.4v5.2M2.4 12h5.2M16.4 12h5.2M5.2 5.2l3.7 3.7M15.1 15.1l3.7 3.7M18.8 5.2l-3.7 3.7M8.9 15.1l-3.7 3.7"/></g></svg><span>@ai_biseo_kr</span></div>
+  <p>Notes from building and running a one-person service with AI automation —<br />diagrams and prompts, every episode.<br />Follow so you don't miss the next one.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="index.html">All guides</a>
+    <button class="btn btn-ghost" type="button" data-share="https://ghd061500-hue.github.io/ai-biseo-guide/ai-team-handoff-en.html"><span class="copy-label">Share</span></button>
+  </div>
+  <p class="disclaimer">This is general information only and does not guarantee results.<br />Check the original source and each service's own terms for payments, bookings and legal matters.</p>
+  <div class="footlinks">
+    <a href="https://www.instagram.com/ai_biseo_kr/" target="_blank" rel="noopener">Instagram</a>
+    <a href="ai-team-handoff.html">한국어 버전</a>
+    <a href="pickle-chores-5-en.html">EP.8 — 5 real-life chores</a>
+  </div>
+</footer>
+
+</main>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

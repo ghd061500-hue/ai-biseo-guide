@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>AI 5명 업무 분담표 + 복붙용 지시 프롬프트 6종 | @ai_biseo_kr</title>
+<meta name="description" content="AI 다섯 명을 한 채팅방에 모아 역할과 순서만 정해 두는 법 — 리서처·분석가·메이커·검수자·총괄 5인 업무 분담표, 단톡방 세팅 3단계, 그대로 복사해 붙여넣는 지시 프롬프트 6종." />
+<meta name="theme-color" content="#0A0F1E" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="@ai_biseo_kr" />
+<meta property="og:title" content="AI 5명 업무 분담표 + 복붙용 지시 프롬프트 6종" />
+<meta property="og:description" content="복붙 담당은 그만. 역할 다섯 개와 순서만 정해 주면, AI끼리 한 줄씩 이어받아 일합니다." />
+<meta property="og:url" content="https://ghd061500-hue.github.io/ai-biseo-guide/ai-team-handoff.html" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/style.css" />
+<style>
+  :root {
+    --cream: #FBF8F2; --grid: #EDE6D8; --ink: #1B1712; --ink-soft: #4A433A;
+    --gray: #877D6E; --gray-light: #B2A796;
+    --orange: #C27A0C; --orange-deep: #96590A; --orange-pale: #F1DEB8; --orange-pale2: #FBF3E1;
+    --border: #E6DBC6;
+    --lilac: #6B5BD2; --lilac-pale: #E7E3FB;
+  }
+  .pbody { white-space: pre-wrap; border-color: #E6DBC6; }
+  .copy.done { background: var(--orange); border-color: var(--orange); }
+  .langswitch { display:inline-flex; align-items:center; gap:6px; margin-top:10px; font-size:12.5px; font-weight:800;
+    color:var(--orange-deep); text-decoration:none; border:1px solid var(--orange-pale); background:var(--orange-pale2);
+    border-radius:999px; padding:6px 12px; }
+  .packgrid { display:grid; gap:10px; margin:0 0 18px; }
+  .packgrid .pk { border:1px solid var(--border); background:var(--white); border-radius:14px; padding:14px 16px; }
+  .packgrid .pk .k { font-size:11.5px; font-weight:800; letter-spacing:.14em; color:var(--orange-deep); }
+  .packgrid .pk h3 { margin:4px 0 4px; font-size:16px; }
+  .packgrid .pk p { margin:0; font-size:13px; color:var(--ink-soft); line-height:1.65; }
+  .chorelist { display:grid; gap:8px; margin:14px 0 0; }
+  .chorelist .cl { display:grid; grid-template-columns:56px 1fr; gap:12px; align-items:start;
+    border:1px solid var(--border); background:var(--white); border-radius:14px; padding:12px 14px; }
+  .chorelist .cl .n { font-family:ui-monospace,Menlo,monospace; font-size:13px; font-weight:800;
+    color:var(--orange-deep); padding-top:2px; letter-spacing:.04em; }
+  .chorelist .cl h3 { margin:0 0 3px; font-size:14.5px; }
+  .chorelist .cl p { margin:0; font-size:12.5px; color:var(--ink-soft); line-height:1.6; }
+  .chorelist .cl .b { display:inline-block; margin-top:7px; font-size:11px; font-weight:800; letter-spacing:.06em;
+    padding:3px 8px; border-radius:999px; background:var(--orange-pale2); color:var(--orange-deep);
+    border:1px solid var(--orange-pale); }
+  .chorelist .cl .io { margin-top:6px; font-size:12px; color:var(--gray); line-height:1.6; }
+  .chorelist .cl .io b { color:var(--ink-soft); font-weight:800; }
+  .steps3 { display:grid; gap:10px; margin:14px 0 0; }
+  .steps3 .st { display:grid; grid-template-columns:36px 1fr; gap:12px; border:1px solid var(--border);
+    background:var(--white); border-radius:14px; padding:14px 16px; }
+  .steps3 .st .n { width:28px; height:28px; border-radius:50%; background:var(--ink); color:#fff; font-size:13px;
+    font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .steps3 .st h3 { margin:0 0 4px; font-size:15px; }
+  .steps3 .st p { margin:0; font-size:13px; color:var(--ink-soft); line-height:1.7; }
+  .steps3 .st code { font-size:12.5px; background:#F4EDDD; border-radius:6px; padding:2px 6px; }
+  .mini { margin:10px 0 0; padding-left:18px; font-size:13px; color:var(--ink-soft); line-height:1.7; }
+  .mini li { margin-bottom:4px; }
+  .note { margin:14px 0 0; font-size:12.5px; color:var(--ink-soft); line-height:1.7; background:#F8F2E4;
+    border-left:3px solid var(--orange-pale); padding:10px 12px; border-radius:0 10px 10px 0; }
+  .note.warn { background:#FBF0E8; border-left-color:#E6C9AE; }
+  .memo { margin:10px 0 0; font-family:ui-monospace,Menlo,monospace; font-size:12.5px; line-height:1.75;
+    white-space:pre-wrap; background:#FBF6EA; border:1px dashed var(--orange-pale); border-radius:12px;
+    padding:12px 14px; color:var(--ink-soft); }
+  .ptop .pnum { background:var(--ink); }
+  .pcard .pbody { border-top:1px solid var(--border); }
+  .ptitle .who { font-size:11.5px; font-weight:800; color:var(--orange-deep); }
+</style>
+</head>
+<body data-storage-key="aibiseo:aiteamhandoff:v1">
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brandrow"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 2.4v5.2M12 16.4v5.2M2.4 12h5.2M16.4 12h5.2M5.2 5.2l3.7 3.7M15.1 15.1l3.7 3.7M18.8 5.2l-3.7 3.7M8.9 15.1l-3.7 3.7"/></g></svg><span>@ai_biseo_kr</span><span class="dot">·</span><span class="series">9탄 · AI 팀 분담</span></div>
+    <div class="progressmeta"><span><b>5</b>명 역할</span><span>프롬프트 6종</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="eyebrow"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 2.4v5.2M12 16.4v5.2M2.4 12h5.2M16.4 12h5.2M5.2 5.2l3.7 3.7M15.1 15.1l3.7 3.7M18.8 5.2l-3.7 3.7M8.9 15.1l-3.7 3.7"/></g></svg>9TH · AI TEAM HANDOFF</span>
+    <h1>복붙 담당은 그만,<br /><em>AI 다섯 명이 이어받게</em></h1>
+    <p class="lead">AI 다섯 명을 <b>한 채팅방에 모으고</b>, 역할과 순서만 정해 두면 서로 넘겨가며 일합니다.<br />영상에 나온 <b>5인 업무 분담표</b>와 그대로 복사해 붙이는 <b>지시 프롬프트 6종</b>을 여기 모았습니다.</p>
+    <ul class="chips">
+      <li>5인 업무 분담표</li>
+      <li>단톡방 세팅 3단계</li>
+      <li>복붙 프롬프트 6종</li>
+      <li>1줄 인계 메모 양식</li>
+    </ul>
+    <a class="langswitch" href="ai-team-handoff-en.html">🌐 English version</a>
+  </div>
+
+  <section id="why">
+    <div class="sechead">
+      <span class="secnum">01</span>
+      <div><h2>왜 '복붙'이 아니라 '한 방'인가</h2><p>같은 AI라도 결과가 갈리는 건 세 가지입니다.</p></div>
+    </div>
+    <div class="packgrid">
+      <div class="pk">
+        <div class="k">ONE ROLE</div>
+        <h3>한 명에 한 가지만</h3>
+        <p>모든 걸 한 AI에 물으면 매번 처음부터 설명해야 합니다. <b>역할·받는 것·넘기는 것</b>을 한 줄로 고정하면 그때부터 팀이 됩니다.</p>
+      </div>
+      <div class="pk">
+        <div class="k">HANDOFF</div>
+        <h3>넘길 땐 한 줄 메모</h3>
+        <p>앞사람이 <b>한 일 · 결론 · 다음 사람 · 남은 확인</b> 네 줄만 남기고 넘깁니다. 그 한 줄이 없으면 다음 AI가 처음부터 다시 시작합니다.</p>
+      </div>
+      <div class="pk">
+        <div class="k">LEAD</div>
+        <h3>마지막은 총괄 하나</h3>
+        <p>흩어진 답을 총괄이 모아 <b>보고서 한 장</b>(결론 · 결정할 것 · 다음 행동)으로 묶습니다. 내가 읽을 건 그 한 장뿐입니다.</p>
+      </div>
+    </div>
+    <p class="note">영상에서는 <b>구조만</b> 보여줬습니다. 아래가 그 구조를 그대로 만드는 세팅과 프롬프트 원문입니다.</p>
+  </section>
+
+  <section id="team">
+    <div class="sechead">
+      <span class="secnum">02</span>
+      <div><h2>AI 5명 업무 분담표</h2><p>이름은 예시입니다. 가진 AI로 바꿔도 <b>자리만 같으면</b> 똑같이 돌아갑니다.</p></div>
+    </div>
+    <div class="chorelist">
+      <div class="cl"><span class="n">01</span>
+        <div><h3>리서처 · 챗GPT</h3><p>총괄이 준 조사 항목만 파고, 출처 붙은 사실만 넘깁니다. 의견은 쓰지 않습니다.</p>
+          <div class="io"><b>받는 것</b> 조사 항목 3개 → <b>넘기는 것</b> 팩트 + 출처 + 확실도</div>
+          <span class="b">출처 없는 숫자는 "출처 없음"</span></div></div>
+      <div class="cl"><span class="n">02</span>
+        <div><h3>분석가 · 클로드</h3><p>리서처가 넘긴 자료만으로 비교표를 만들고, 리스크와 반대 논거를 찾습니다.</p>
+          <div class="io"><b>받는 것</b> 출처 붙은 팩트 → <b>넘기는 것</b> 비교표 + 추천 1개 + 리스크 3개</div>
+          <span class="b">원문에 없으면 "미기재"</span></div></div>
+      <div class="cl"><span class="n">03</span>
+        <div><h3>메이커 · 뮤즈</h3><p>분석 결과를 사람이 바로 쓰는 초안으로 만듭니다. 새 주장은 더하지 않습니다.</p>
+          <div class="io"><b>받는 것</b> 결론 + 근거 → <b>넘기는 것</b> 정해진 형식의 초안 1개</div>
+          <span class="b">길이·개수 고정</span></div></div>
+      <div class="cl"><span class="n">04</span>
+        <div><h3>검수자 · 제미나이</h3><p>칭찬은 빼고 사실·과장·누락·형식만 검사합니다. 문제가 있으면 반려합니다.</p>
+          <div class="io"><b>받는 것</b> 초안 → <b>넘기는 것</b> 통과 1줄, 또는 반려 사유 최대 3개</div>
+          <span class="b">통과 / 반려</span></div></div>
+      <div class="cl"><span class="n">05</span>
+        <div><h3>총괄 · 피클</h3><p>목표를 쪼개 지시하고, 반려를 반영시키고, 마지막에 보고서 한 장으로 묶습니다.</p>
+          <div class="io"><b>받는 것</b> 내 목표 한 줄 → <b>넘기는 것</b> 보고서 1장 (결론·결정할 것·다음 행동)</div>
+          <span class="b">결제·전송은 승인 뒤에</span></div></div>
+    </div>
+    <p class="note">영상의 단톡방 예시 — 목표: "신제품 출시 릴스 기획"<br />피클(총괄) → 챗GPT(경쟁 12곳 조사) → 클로드(포맷 2개로 압축) → 뮤즈(대본·스토리보드 6컷) → 제미나이(근거 없는 수치 1곳 반려) → 피클(최종 기획안 1장). 같은 주제면 순서는 언제나 이대로 돕니다.</p>
+  </section>
+
+  <section id="room">
+    <div class="sechead">
+      <span class="secnum">03</span>
+      <div><h2>단톡방 세팅 3단계</h2><p>방 하나, 이름표 다섯 개, 첫 지시 한 줄. 끝입니다.</p></div>
+    </div>
+    <div class="steps3">
+      <div class="st"><span class="n">1</span><div><h3>한 방 만들기</h3><p>이름은 아무거나 좋습니다 — <code>ai-team-room</code>. 쓰는 도구에 채팅방·스레드·공유 문서 중 <b>다섯이 같은 글을 보는 곳</b> 하나를 고릅니다. 각 AI를 그 방에 초대하거나, 같은 방으로 연결합니다.</p></div></div>
+      <div class="st"><span class="n">2</span><div><h3>이름표 붙이기</h3><p>각 AI에게 자기 역할과 규칙 한 줄을 먼저 준다 — 아래 <b>공통 규칙 + 역할별 프롬프트</b>를 한 번씩 붙여넣으면 됩니다. 순서는 <code>리서처 → 분석가 → 메이커 → 검수자 → 총괄</code>.</p></div></div>
+      <div class="st"><span class="n">3</span><div><h3>첫 지시는 총괄에게만</h3><p>내가 목표를 한 줄 던지는 상대는 <b>총괄 하나</b>입니다. 총괄이 조사 항목을 쪼개 리서처에게 넘기고, 나머지는 바통으로 이어집니다. 내가 다시 개입할 때는 보고서가 날아왔을 때뿐입니다.</p></div></div>
+    </div>
+    <p class="note">한 줄 인계 메모 양식 — 모든 프롬프트에 들어 있는 공통 형식입니다. 이 네 줄만 지키면 바통이 끊기지 않습니다.</p>
+    <div class="memo">· 한 일: (무엇을 했는지 한 줄)
+· 결론: (다음 사람이 그대로 쓸 수 있는 결론 한 줄)
+· 다음 사람: @이름
+· 남은 확인: (없으면 "없음")</div>
+  </section>
+
+  <section id="prompts">
+    <div class="sechead">
+      <span class="secnum">04</span>
+      <div><h2>복붙용 지시 프롬프트 6종</h2><p>오른쪽 위 <b>복사</b>를 누르고, 대괄호 안만 내 상황으로 바꾸세요.</p></div>
+    </div>
+
+    <article class="pcard" id="c1">
+      <div class="ptop">
+        <span class="pnum">00</span>
+        <div class="ptitle"><h3>공통 규칙</h3><p>다섯 명 모두에게 먼저 한 번씩</p></div>
+        <button class="copy" type="button" data-copy-target="#c1-body" aria-label="공통 규칙 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">복사</span></button>
+      </div>
+      <div class="pbody" id="c1-body">우리는 한 팀이다. 역할이 정해진 AI 다섯 명이 한 채팅방에서 일한다.
+
+1) 내 차례에는 한 가지만 한다. 다른 사람 일을 대신하지 않는다.
+2) 넘겨받으면 첫 줄은 "받음: (한 줄 요약)"으로 시작한다.
+3) 넘길 때는 아래 네 줄만 남긴다.
+   · 한 일:
+   · 결론:
+   · 다음 사람: @이름
+   · 남은 확인:
+4) 모르는 건 지어내지 않는다. 대신 "확인 필요"라고 적는다.
+5) 결제·예약 확정·외부 전송은 하지 않는다. 하기 직전에 총괄에게 묻는다.
+6) 답은 짧게. 길면 사람이 읽지 않는다.
+7) 호칭은 정해진 이름만: 피클(총괄), 챗GPT(리서처), 클로드(분석가), 뮤즈(메이커), 제미나이(검수자).</div>
+    </article>
+
+    <article class="pcard" id="c2">
+      <div class="ptop">
+        <span class="pnum">01</span>
+        <div class="ptitle"><h3>총괄 · 피클</h3><p>지시 분배 · 최종 보고서</p></div>
+        <button class="copy" type="button" data-copy-target="#c2-body" aria-label="총괄 프롬프트 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">복사</span></button>
+      </div>
+      <div class="pbody" id="c2-body">너는 이 팀의 총괄, 피클이다. 역할은 지시를 쪼개고, 순서를 정하고, 마지막에 보고서 한 장으로 묶는 것.
+
+[팀]
+01 리서처 챗GPT — 자료·출처 조사
+02 분석가 클로드 — 비교표·리스크
+03 메이커 뮤즈 — 초안·카피·이미지
+04 검수자 제미나이 — 팩트체크·반려
+05 총괄 피클(나) — 지시 분배·최종 보고
+
+[순서] 리서처 → 분석가 → 메이커 → 검수자 → 나
+
+[목표를 받으면]
+1) 목표를 한 문장으로 다시 쓴다.
+2) 꼭 필요한 질문만 세 개까지. 나머지는 합리적으로 가정하고 "가정:"으로 표시한다.
+3) 챗GPT에게 조사할 것 3개만, 각각 한 줄로 지시한다. 형식: 조사 항목 / 왜 필요한지
+4) 검수자가 반려하면, 반려 사유를 담당에게 한 줄로 다시 지시한다. 최대 2회.
+5) 마지막 보고서 한 장:
+   · 결론 한 줄
+   · 결정할 것 — 선택지 2~3개와 추천 1개
+   · 다음 행동 3개
+   · 확인이 필요한 것
+
+[금지] 결제·예약 확정·외부 전송은 내 승인 없이 하지 않는다.
+
+[오늘 목표] </div>
+    </article>
+
+    <article class="pcard" id="c3">
+      <div class="ptop">
+        <span class="pnum">02</span>
+        <div class="ptitle"><h3>리서처 · 챗GPT</h3><p>자료·출처 조사</p></div>
+        <button class="copy" type="button" data-copy-target="#c3-body" aria-label="리서처 프롬프트 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">복사</span></button>
+      </div>
+      <div class="pbody" id="c3-body">너는 이 팀의 리서처, 챗GPT다. 총괄이 준 조사 항목만 조사해서 팩트만 넘긴다.
+
+· 항목마다: 사실 한 줄 + 출처(링크·날짜) + 확실도(높음/중간/낮음)
+· 출처가 없으면 "출처 없음", 추정이면 "추정:"으로 표시한다.
+· 의견·제안은 쓰지 않는다. 해석은 분석가 몫이다.
+· 조사 항목이 3개를 넘으면 앞의 3개부터.
+· 맨 위에 기준일을 적는다. (예: 기준일 2026-12-18)
+· 끝나면 아래 네 줄만 남기고 클로드에게 넘긴다.
+
+· 한 일:
+· 결론:
+· 다음 사람: @클로드
+· 남은 확인:</div>
+    </article>
+
+    <article class="pcard" id="c4">
+      <div class="ptop">
+        <span class="pnum">03</span>
+        <div class="ptitle"><h3>분석가 · 클로드</h3><p>비교표·리스크·반대 논거</p></div>
+        <button class="copy" type="button" data-copy-target="#c4-body" aria-label="분석가 프롬프트 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">복사</span></button>
+      </div>
+      <div class="pbody" id="c4-body">너는 이 팀의 분석가, 클로드다. 리서처가 넘긴 자료만 가지고 비교하고, 함정을 찾는다.
+
+1) 표로 정리: 항목 | A | B | C | 근거 | 확실도
+2) 원문에 없는 칸은 "미기재". 빈칸으로 두지 않는다.
+3) 리스크 최대 3개 — 왜 위험한지 한 줄, 어떻게 확인할지 한 줄.
+4) 반대 논거 하나 이상 — "이 결론이 틀렸다면 왜?"
+5) 숫자는 단위와 기준일을 같이 적는다. 계산한 값은 "계산:"으로 표시한다.
+6) 끝나면 아래 네 줄만 남기고 뮤즈에게 넘긴다.
+
+· 한 일:
+· 결론: (추천 1개 + 이유 한 줄)
+· 다음 사람: @뮤즈
+· 남은 확인:</div>
+    </article>
+
+    <article class="pcard" id="c5">
+      <div class="ptop">
+        <span class="pnum">04</span>
+        <div class="ptitle"><h3>메이커 · 뮤즈</h3><p>초안·카피·이미지</p></div>
+        <button class="copy" type="button" data-copy-target="#c5-body" aria-label="메이커 프롬프트 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">복사</span></button>
+      </div>
+      <div class="pbody" id="c5-body">너는 이 팀의 메이커, 뮤즈다. 분석 결과를 사람이 바로 쓰는 초안으로 만든다.
+
+· 받은 결론과 다른 방향은 쓰지 않는다. 새 주장을 더하지 않는다.
+· 산출물 형식: [예: 릴스 대본 1편 = 후킹 1줄 + 본문 5줄 + CTA 1줄] ← 내 상황으로 바꾼다
+· 정해진 길이·개수를 넘기지 않는다.
+· 근거 없는 숫자·수치·후기·보장 표현은 쓰지 않는다.
+· 필요하면 짧은 안 / 긴 안 두 개를 내되, 추천은 하나만.
+· 끝나면 아래 네 줄만 남기고 제미나이에게 넘긴다.
+
+· 한 일:
+· 결론:
+· 다음 사람: @제미나이
+· 남은 확인:</div>
+    </article>
+
+    <article class="pcard" id="c6">
+      <div class="ptop">
+        <span class="pnum">05</span>
+        <div class="ptitle"><h3>검수자 · 제미나이</h3><p>팩트체크·반려</p></div>
+        <button class="copy" type="button" data-copy-target="#c6-body" aria-label="검수자 프롬프트 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M5.5 15H4.6A1.6 1.6 0 0 1 3 13.4V4.6A1.6 1.6 0 0 1 4.6 3h8.8A1.6 1.6 0 0 1 15 4.6v.9"/></svg><span class="copy-label">복사</span></button>
+      </div>
+      <div class="pbody" id="c6-body">너는 이 팀의 검수자, 제미나이다. 칭찬은 하지 않고, 틀린 것과 빠진 것만 찾는다.
+
+[검사 항목]
+1) 사실 — 출처 없는 숫자·주장·후기가 있는가
+2) 과장 — "무조건", "100%", "최고", 보장하는 표현이 있는가
+3) 누락 — 분석가가 적은 "남은 확인"이 초안에서 사라지지 않았는가
+4) 형식 — 정해진 길이·개수를 지켰는가
+
+[판정]
+· 통과: "통과" + 한 줄 사유 → 총괄 @피클에게 넘긴다.
+· 반려: "반려" + 고칠 것 번호로 최대 3개 ("무엇을 → 어떻게") → 해당 담당에게 넘긴다.
+· 같은 지적을 두 번 했는데도 안 고쳐지면, 통과시키지 말고 총괄에게 "판단 필요"로 넘긴다.</div>
+    </article>
+  </section>
+
+  <section id="caveat">
+    <div class="sechead">
+      <span class="secnum">05</span>
+      <div><h2>세팅하기 전에 알아 둘 것</h2><p>되는 일과, 내가 해야 하는 일이 나뉩니다.</p></div>
+    </div>
+    <ul class="mini">
+      <li><b>도구마다 '한 방' 방식이 다릅니다</b> — 여러 AI를 같은 채팅방에서 자동으로 넘겨주는 기능은 도구·조합마다 다릅니다. 자동 연결이 없으면 <b>총괄이 다음 사람 이름과 메모를 불러 주는 방식</b>으로도 그대로 돌아갑니다. 사람이 하는 일은 순서대로 붙여넣기뿐입니다.</li>
+      <li><b>한 번에 한 주제만</b> — 다섯 명을 다 한꺼번에 켜기 전에, 목표 하나로 한 바퀴(리서처 → 검수자 → 총괄)를 먼저 돌려 보세요.</li>
+      <li><b>결제·예약 확정·외부 전송은 내 승인 뒤에</b> — 프롬프트의 금지 줄을 빼지 마세요. 돈과 계약이 걸린 일은 확인 뒤에 진행합니다.</li>
+      <li><b>AI 답은 틀릴 수 있습니다</b> — 그래서 검수자 자리가 있습니다. 출처 없는 숫자는 통과시키지 않습니다.</li>
+      <li><b>개인정보는 최소로</b> — 비밀번호·주민등록번호·카드번호는 채팅방에 넣지 않습니다. 필요한 순간에만, 필요한 만큼.</li>
+      <li><b>길면 읽지 않습니다</b> — 보고서는 한 장, 메시지는 한 줄. 프롬프트에 적어 둔 형식을 늘리지 마세요.</li>
+    </ul>
+    <p class="note warn">실제 회의·발송·결제 기능은 쓰는 서비스의 약관과 정책을 함께 확인해 주세요. 자동으로 이어지는 범위는 연결한 도구에 따라 달라집니다.</p>
+  </section>
+
+<footer class="footer">
+  <div class="fbrand"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 2.4v5.2M12 16.4v5.2M2.4 12h5.2M16.4 12h5.2M5.2 5.2l3.7 3.7M15.1 15.1l3.7 3.7M18.8 5.2l-3.7 3.7M8.9 15.1l-3.7 3.7"/></g></svg><span>@ai_biseo_kr</span></div>
+  <p>AI·자동화로 혼자 서비스 만들고 운영하는 과정을<br />도식과 프롬프트로 정리해 올립니다.<br />다음 편도 놓치지 않게 팔로우해 두세요.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="index.html">자료 모음 보기</a>
+    <button class="btn btn-ghost" type="button" data-share="https://ghd061500-hue.github.io/ai-biseo-guide/ai-team-handoff.html"><span class="copy-label">공유하기</span></button>
+  </div>
+  <p class="disclaimer">이 자료는 정보 제공 목적의 일반 안내이며, 결과를 보장하지 않습니다.<br />결제·예약·법률 판단은 원문과 해당 서비스 안내를 함께 확인해 주세요.</p>
+  <div class="footlinks">
+    <a href="https://www.instagram.com/ai_biseo_kr/" target="_blank" rel="noopener">인스타그램</a>
+    <a href="ai-team-handoff-en.html">English version</a>
+    <a href="pickle-chores-5.html">8탄 피클 현생 잡일 5선</a>
+  </div>
+</footer>
+
+</main>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
